@@ -162,11 +162,6 @@ public sealed partial class Painter
         {
             using var p = new SKPaint { IsAntialias = true, Color = bg.ToSK() };
             canvas.DrawRoundRect(rect, r, r, p);
-            if (PressTint(box, st, state) is { } tint)
-            {
-                using var tp = new SKPaint { IsAntialias = true, Color = tint };
-                canvas.DrawRoundRect(rect, r, r, tp);
-            }
         }
 
         // 배경 그림 — 단색·그라디언트 위, 테두리 아래. padding 영역까지, 상자 모양(border-radius)으로 자른다(natural 은 자르지 않음 — 판 밖 글로우·그림자)
@@ -972,17 +967,6 @@ public sealed partial class Painter
             return h;
 
         return box.Style;
-    }
-
-    // 누른 버튼의 채움이 평소와 같으면(.btn-primary·.btn-on 등) 글자색을 overlay.press 만큼 덮는다 — 터치에서도 누름이 보이게(커스텀 위젯 StateOverlay 와 같은 세기)
-    private static SKColor? PressTint(LayoutBox box, ComputedStyle st, InteractionState? state)
-    {
-        if (box.Node.Tag != "DvButton" || box.Disabled || state is null || !ReferenceEquals(state.Press, box))
-            return null;
-        if (box.StylePress is not { Gradient: null, Background: { } pressed } || box.Style is not { Gradient: null, Background: { } rest } || !pressed.Equals(rest))
-            return null;
-        var a = (byte)Math.Clamp(MathF.Round(st.Color.A * Roles.Number("overlay.press")), 0f, 255f);
-        return a == 0 ? null : st.Color.ToSK().WithAlpha(a);
     }
 
     private static SKShader MakeShader(LinearGradient g, SKRect rect)

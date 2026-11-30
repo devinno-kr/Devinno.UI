@@ -201,7 +201,6 @@ Define your own classes by placing `<DvStyle>` anywhere in the screen markup.
 | disabled | `disabled="true"` | `disabled-style`, `.x:disabled` |
 
 - When several states overlap, only one is used, in the order disabled > press > hover.
-- A pressed `DvButton` whose press style keeps the same solid fill as its normal style gets its text color laid over the fill at `overlay.press`, so a touch always shows. A press style with a different fill is drawn as written (the built-in `.btn-primary` and `.btn-on` fill with `primary`, `primary-hover` on hover and `primary-press` while pressed).
 - Disabled elements (including those disabled through an ancestor) use no hover/press look: `disabled-style` if there is one, otherwise the default look. There is also no knob face brightening and no grid hover row.
 - State styles apply to drawing only. Changing size, position or padding in them does not change the layout.
 - hover/press is visible only when that element is the interaction target ([click and bubbling rules](dvml-language.md#click)).
