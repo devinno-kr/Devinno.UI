@@ -406,7 +406,7 @@ A one-line bar showing the top unacknowledged alarm and the unacknowledged count
 - Order: unacknowledged → priority → newest. The banner shows the first such alarm and the unacknowledged count.
 - **ACK = pressing the bar.** With `onack` set (and `show-ack` not off), a press anywhere on the banner, the communication-fault strip included, calls `onack` with that representative alarm. There is no ACK button and nothing on the bar marks it as pressable; if operators need a visible ACK control, put a `DvAlarmList` (one ACK button per row) or your own button beside it.
 - With no unacknowledged alarm, a press does nothing.
-- Color tokens: `alarm-critical` `alarm-major` `alarm-minor` (+ `-fg`), `comm-alarm` (+ `comm-alarm-fg` text) ([theme tokens](dvml-style.md#theme-tokens)). The bar is the priority color and blinks while unacknowledged; the priority chip on it is drawn inverted (`-fg` fill, priority-color text), with the theme's `alarm-*-icon` before the text when set.
+- Color tokens: `alarm-critical` `alarm-major` `alarm-minor` (+ `-fg`), `comm-alarm` (+ `comm-alarm-fg` text) ([theme tokens](dvml-style.md#theme-tokens)). The bar is the priority color and blinks while unacknowledged; the priority chip on it is the same for every priority (`alarm-chip` fill, `alarm-chip-fg` letters), with the theme's `alarm-*-icon` before the text when set.
 - No unacknowledged alarm: a calm bar — green tint when the theme's `look.normal-color` is `on`, neutral (`surface-raised`, muted text) when `off`.
 - Asking for confirmation of an ACK is done in the `onack` handler with a message box, not by an attribute ([confirm-before-ACK pattern](dvml-dialogs.md#dialog-patterns)).
 
@@ -434,7 +434,7 @@ A list of alarms with an ACK button per row.
 **Behavior**
 - Default size: 560 × (30 + 5 × `row-height`).
 - Order and `AlarmRow` fields: as in [DvAlarmBanner](#dvalarmbanner).
-- Each row has one priority mark: a chip filled with the priority color (`alarm-*`) and contrast text (`alarm-*-fg`), with the theme's `alarm-*-icon` before the text when set. Unacknowledged rows blink the chip (500 ms, the same phase as the banner and blinking lamps) and show the message bold; acknowledged rows keep the chip color without blinking. The ACK button is a neutral small button.
+- Each row has one priority mark: a chip filled with the priority color (`alarm-*`) and its text (`alarm-*-fg`, white in every built-in theme) drawn over an outline in a darker shade of the chip color, with the theme's `alarm-*-icon` before the text when set. Unacknowledged rows blink the chip (500 ms, the same phase as the banner and blinking lamps) and show the message bold; acknowledged rows keep the chip color without blinking. The ACK button is a neutral small button.
 - `onack="Ack"` → `public void Ack(AlarmRow row)` or `public void Ack(long id)`; the list calls it with the row whose ACK button was tapped.
 - `show-ack` = show the ACK button. Omitted = shown when `onack` is present. Given = the [bool rule](dvml-language.md#value-bool) with default shown: empty, `false` or `0` = hidden; any other non-bool text = shown + Trace warning. Bindable (show per permission).
 - After an `await` inside a handler the screen redraws automatically.

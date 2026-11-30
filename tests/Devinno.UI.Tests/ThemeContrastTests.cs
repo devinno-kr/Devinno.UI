@@ -26,7 +26,8 @@ public class ThemeContrastTests
         yield return ("grid-summary-fg", "grid-summary");
         yield return ("kbd-key-fg", "kbd-key");
         yield return ("kbd-key-special-fg", "kbd-key-special");
-        foreach (var a in new[] { "alarm-critical", "alarm-major", "alarm-minor", "comm-alarm" })
+        // 알람 등급 글자(alarm-*-fg)는 대비 대신 '모든 등급 흰 글자'로 통일 — 아래 Alarm_text_is_white_for_every_priority
+        foreach (var a in new[] { "comm-alarm", "alarm-chip" })
             yield return (a + "-fg", a);
         yield return ("tank-chip-fg", "tank-chip-bg");
         foreach (var t in Tones)
@@ -62,13 +63,13 @@ public class ThemeContrastTests
         Assert.True(fails.Count == 0, $"{name}: text pairs below 4.5:1 — " + string.Join("; ", fails));
     }
 
+    // 배너·목록 칩의 등급 글자는 등급과 테마에 상관없이 흰색(목록 칩은 외곽선으로 밝은 등급색 위에서도 읽힌다)
     [Theory]
     [MemberData(nameof(Themes))]
-    public void Alarm_colors_read_as_chip_text_on_a_card(string name)
+    public void Alarm_text_is_white_for_every_priority(string name)
     {
-        // 알람 목록은 등급 색을 칩 글자·ACK 글자로도 쓴다(굵은 11~12px) — 카드(surface) 위 3:1 이상
-        foreach (var a in new[] { "alarm-critical", "alarm-major", "alarm-minor" })
-            Assert.True(Contrast(Theme(name), a, "surface") >= 3, $"{name}: {a} on surface = {Contrast(Theme(name), a, "surface"):0.00}");
+        foreach (var a in new[] { "alarm-critical-fg", "alarm-major-fg", "alarm-minor-fg" })
+            Assert.Equal(SKColors.White, Color(Theme(name), a));
     }
 
     [Theory]

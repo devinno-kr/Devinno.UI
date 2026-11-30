@@ -31,7 +31,7 @@ internal static class StyleCheck
     /// <summary>내장 테마 토큰(Light·Dark 같음, 대소문자 무시) — 라이브러리 <c>DvTheme</c> 와 같아야 한다(테스트가 비교).</summary>
     internal static readonly string[] Tokens =
     {
-        "alarm-critical", "alarm-critical-fg", "alarm-major", "alarm-major-fg", "alarm-minor", "alarm-minor-fg",
+        "alarm-chip", "alarm-chip-fg", "alarm-critical", "alarm-critical-fg", "alarm-major", "alarm-major-fg", "alarm-minor", "alarm-minor-fg",
         "background", "background-alt", "bg", "bg2", "border", "border-strong",
         "border-warn", "chart-1", "chart-2", "chart-3", "chart-4", "chart-5",
         "chart-6", "comm-alarm", "comm-alarm-fg", "focus", "font-body", "font-caption",

@@ -262,7 +262,7 @@ Token groups:
 | Primary color | `primary` `primary-hover` `primary-press` `primary-fg` `focus` |
 | Tone (`neutral` `info` `success` `warning` `danger`) | `tone-{tone}` `tone-{tone}-fg` `tone-{tone}-soft` |
 | Equipment state (`run` `stop` `fault` `warn` `manual` `off`) | `state-{state}` `state-{state}-fg` `state-{state}-soft` |
-| Alarm | `alarm-critical` `alarm-critical-fg` `alarm-major` `alarm-major-fg` `alarm-minor` `alarm-minor-fg` `comm-alarm` `comm-alarm-fg` |
+| Alarm | `alarm-critical` `alarm-critical-fg` `alarm-major` `alarm-major-fg` `alarm-minor` `alarm-minor-fg` `comm-alarm` `comm-alarm-fg` · `alarm-chip` `alarm-chip-fg` (the priority chip on `DvAlarmBanner`, the same for every priority) |
 | Spacing | `spacing.xs` 4 · `spacing.sm` 8 · `spacing.md` 12 · `spacing.lg` 16 · `spacing.xl` 24 · `spacing.2xl` 32 |
 | Corner radius | `radius.xs` 4 · `radius.sm` 6 · `radius.md` 10 · `radius.lg` 16 · `radius.full` 999 |
 | Shadow | `shadow.sm` `shadow.md` `shadow.lg` (a `dx dy blur color` string) |
@@ -363,12 +363,14 @@ Every color and shadow token, with its value in each built-in theme (from `DvThe
 | Equipment state | `state-off-soft` | `#f1f5f9` | `#47556926` | `#e6e8eb` | `#8e8a821a` |
 | Alarm | `alarm-critical` | `#dc2626` | `#dc2626` | `#d92d20` | `#d03a40` |
 | Alarm | `alarm-critical-fg` | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` |
-| Alarm | `alarm-major` | `#d97706` | `#f59e0b` | `#c86e00` | `#f5a524` |
-| Alarm | `alarm-major-fg` | `#111827` | `#111827` | `#111111` | `#121314` |
-| Alarm | `alarm-minor` | `#3b82f6` | `#3b82f6` | `#52708d` | `#7f96ad` |
-| Alarm | `alarm-minor-fg` | `#111827` | `#111827` | `#ffffff` | `#121314` |
+| Alarm | `alarm-major` | `#f59e0b` | `#f59e0b` | `#f59e0b` | `#f5a524` |
+| Alarm | `alarm-major-fg` | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` |
+| Alarm | `alarm-minor` | `#2563eb` | `#2563eb` | `#52708d` | `#7f96ad` |
+| Alarm | `alarm-minor-fg` | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` |
 | Alarm | `comm-alarm` | `#7a1fa2` | `#7a1fa2` | `#6b2c91` | `#7d4a9e` |
 | Alarm | `comm-alarm-fg` | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` |
+| Alarm | `alarm-chip` | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` |
+| Alarm | `alarm-chip-fg` | `#111827` | `#111827` | `#111827` | `#111827` |
 | Instrument | `gauge-track` | `#e2e8f0` | `#334155` | `#c9ced4` | `#2c2e32` |
 | Instrument | `gauge-needle` | `#0f172a` | `#e2e8f0` | `#1e2329` | `#e8e4dc` |
 | Instrument | `gauge-needle-tip` | `#ef4444` | `#f87171` | `#2f3a44` | `#bda67e` |

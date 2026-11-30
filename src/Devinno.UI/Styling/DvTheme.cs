@@ -100,6 +100,9 @@ public sealed class DvTheme
         ["alarm-critical-icon"] = "",
         ["alarm-major-icon"] = "",
         ["alarm-minor-icon"] = "",
+        // 알람 배너의 등급 칩 — 등급색 띠 위에 놓이므로 등급·테마와 상관없이 같은 칩(흰 바탕 + 짙은 글자)
+        ["alarm-chip"] = "#ffffff",
+        ["alarm-chip-fg"] = "#111827",
 
         // 공정도(DvProcess) — 장비·배관 색. 네 테마 공통 기본값(테마가 덮어쓸 수 있음). 운전 몸통은 테마의 운전 상태색
         ["process-line"] = "#464b51",
@@ -180,8 +183,8 @@ public sealed class DvTheme
         ["state-off"] = "#94a3b8", ["state-off-fg"] = "#475569", ["state-off-soft"] = "#f1f5f9",
 
         ["alarm-critical"] = "#dc2626", ["alarm-critical-fg"] = "#ffffff",
-        ["alarm-major"] = "#d97706", ["alarm-major-fg"] = "#111827",
-        ["alarm-minor"] = "#3b82f6", ["alarm-minor-fg"] = "#111827",
+        ["alarm-major"] = "#f59e0b", ["alarm-major-fg"] = "#ffffff",
+        ["alarm-minor"] = "#2563eb", ["alarm-minor-fg"] = "#ffffff",
         ["comm-alarm"] = "#7a1fa2", ["comm-alarm-fg"] = "#ffffff",
 
         // 위젯(Painter) 색
@@ -264,8 +267,8 @@ public sealed class DvTheme
         ["state-off"] = "#475569", ["state-off-fg"] = "#94a3b8", ["state-off-soft"] = "#47556926",
 
         ["alarm-critical"] = "#dc2626", ["alarm-critical-fg"] = "#ffffff",
-        ["alarm-major"] = "#f59e0b", ["alarm-major-fg"] = "#111827",
-        ["alarm-minor"] = "#3b82f6", ["alarm-minor-fg"] = "#111827",
+        ["alarm-major"] = "#f59e0b", ["alarm-major-fg"] = "#ffffff",
+        ["alarm-minor"] = "#2563eb", ["alarm-minor-fg"] = "#ffffff",
         ["comm-alarm"] = "#7a1fa2", ["comm-alarm-fg"] = "#ffffff",
 
         // 위젯(Painter) 색 — 어두운 배경에서 흰 판이 튀지 않게
@@ -359,7 +362,7 @@ public sealed class DvTheme
         ["state-off"] = "#c4c9cf", ["state-off-fg"] = "#5b636d", ["state-off-soft"] = "#e6e8eb",
 
         ["alarm-critical"] = "#d92d20", ["alarm-critical-fg"] = "#ffffff",
-        ["alarm-major"] = "#c86e00", ["alarm-major-fg"] = "#111111",
+        ["alarm-major"] = "#f59e0b", ["alarm-major-fg"] = "#ffffff",
         ["alarm-minor"] = "#52708d", ["alarm-minor-fg"] = "#ffffff",
         ["comm-alarm"] = "#6b2c91", ["comm-alarm-fg"] = "#ffffff",
 
@@ -450,8 +453,8 @@ public sealed class DvTheme
         ["state-off"] = "#3a3c40", ["state-off-fg"] = "#9a958c", ["state-off-soft"] = "#8e8a821a",
 
         ["alarm-critical"] = "#d03a40", ["alarm-critical-fg"] = "#ffffff",
-        ["alarm-major"] = "#f5a524", ["alarm-major-fg"] = "#121314",
-        ["alarm-minor"] = "#7f96ad", ["alarm-minor-fg"] = "#121314",
+        ["alarm-major"] = "#f5a524", ["alarm-major-fg"] = "#ffffff",
+        ["alarm-minor"] = "#7f96ad", ["alarm-minor-fg"] = "#ffffff",
         ["comm-alarm"] = "#7d4a9e", ["comm-alarm-fg"] = "#ffffff",
 
         // 위젯(Painter) 색 — 낮은 밝기, 푸른 기 없는 숯색

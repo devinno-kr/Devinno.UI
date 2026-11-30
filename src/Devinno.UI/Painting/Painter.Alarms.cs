@@ -49,9 +49,9 @@ public sealed partial class Painter
             using (var p = new SKPaint { IsAntialias = true, Color = on ? prio : Mix(prio, SKColors.Black, 0.35f) })
                 canvas.DrawRect(bottom, p);
 
-            // 등급 칩 — 등급색 면 위라 뒤집은 칩(대비 글자색 채움 + 등급색 글자)
+            // 등급 칩 — 등급색 면 위라 등급과 상관없이 같은 칩(alarm-chip 채움 + alarm-chip-fg 글자)
             var chipH = MathF.Min(22f, bottom.Height - 8f);
-            var chipW = DrawSeverityChip(canvas, top.Priority, bottom.Left + 12f, bottom.MidY, chipH, blinkOff: false, inverted: true);
+            var chipW = DrawSeverityChip(canvas, top.Priority, bottom.Left + 12f, bottom.MidY, chipH, blinkOff: false, neutral: true);
             var chip = SKRect.Create(bottom.Left + 12f, bottom.MidY - chipH / 2f, chipW, chipH);
 
             // 오른쪽: 미확인 건수 + 시각
@@ -187,13 +187,13 @@ public sealed partial class Painter
 
     // 등급 표시 한 벌(H8) — 배너·알람 목록이 같은 칩을 쓴다. 칩 = 등급색 채움 + 대비 글자(alarm-*-fg, 굵기 strong),
     // 테마의 alarm-*-icon(아이콘 이름, 기본 빈 값)이 있으면 글자 앞에 아이콘. blinkOff = 미확인의 꺼짐 위상(등급색을 표면 쪽으로 흐림).
-    // inverted = 등급색 면 위에 놓는 칩(대비 글자색 채움 + 등급색 글자). 돌려주는 값 = 칩 폭.
-    private float DrawSeverityChip(SKCanvas canvas, AlarmPriority p, float left, float midY, float height, bool blinkOff, bool inverted = false)
+    // neutral = 등급색 면 위에 놓는 칩(alarm-chip 채움 + alarm-chip-fg 글자 — 등급마다 띠 글자색이 달라도 칩은 한 색). 돌려주는 값 = 칩 폭.
+    private float DrawSeverityChip(SKCanvas canvas, AlarmPriority p, float left, float midY, float height, bool blinkOff, bool neutral = false)
     {
         var (prio, fg) = PriorityColors(p);
         if (blinkOff)
             prio = Mix(prio, ThemeColor("surface"), 0.6f);
-        var (bg, ink) = inverted ? (fg, prio) : (prio, fg);
+        var (bg, ink) = neutral ? (ThemeColor("alarm-chip"), ThemeColor("alarm-chip-fg")) : (prio, fg);
         var label = PriorityLabel(p);
         var size = Roles.Font("caption");
         using var font = TextFont.Create(label, size, Roles.Weight("strong"));
@@ -209,7 +209,7 @@ public sealed partial class Painter
             IconFont.Draw(canvas, glyph, new SKPoint(x + size / 2f, midY), size, paint);
             x += size + 4f;
         }
-        canvas.DrawText(label, x, Baseline(chip, font), SKTextAlign.Left, font, paint);
+        DrawOutlined(canvas, label, x, Baseline(chip, font), SKTextAlign.Left, font, ink, neutral ? null : TextOutline(prio));
         return w;
     }
 
@@ -243,6 +243,20 @@ public sealed partial class Painter
             ThemeColor("alarm-major-fg")),
         _ => (ThemeColor("alarm-minor"), ThemeColor("alarm-minor-fg"))
     };
+
+    // 목록 칩 글자 — 모든 등급에 같은 외곽선(그 칩의 등급색을 어둡게 한 색)을 먼저 그려 글자가 바탕에서 떨어져 보이게
+    private static SKColor? TextOutline(SKColor prio) => Mix(prio, SKColors.Black, 0.55f);
+
+    private static void DrawOutlined(SKCanvas canvas, string text, float x, float y, SKTextAlign align, SKFont font, SKColor color, SKColor? outline)
+    {
+        if (outline is { } o)
+        {
+            using var sp = new SKPaint { IsAntialias = true, Style = SKPaintStyle.Stroke, StrokeWidth = Roles.Stroke("emphasis"), StrokeJoin = SKStrokeJoin.Round, Color = o };
+            canvas.DrawText(text, x, y, align, font, sp);
+        }
+        using var fp = new SKPaint { IsAntialias = true, Color = color };
+        canvas.DrawText(text, x, y, align, font, fp);
+    }
 
     private static float Baseline(SKRect r, SKFont f) => r.MidY - (f.Metrics.Ascent + f.Metrics.Descent) / 2f;
 
