@@ -216,7 +216,7 @@ Text.
 **Behavior**
 - Default size: text size + padding.
 - Wraps when longer than the width it is given; force a single line with `white-space:nowrap` ([text wrapping](dvml-layout.md#text-wrap)).
-- The default text color is `#222222` — give a typography class (`class="body"` etc.) or `color`.
+- The default text color is the theme's `token(text)`. Give a typography class (`class="body"`, `class="caption"` etc.) for size and tone, or `color`.
 - Align the text with `content-align`/`text-align` ([content-align](dvml-style.md#content-align)).
 
 **Example**

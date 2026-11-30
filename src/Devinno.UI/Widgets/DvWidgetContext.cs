@@ -127,10 +127,7 @@ public sealed class DvWidgetContext
     public bool Disabled => _box.Disabled;
 
     /// <summary>Gets the text color: the element's <c>color</c> if its style or class sets one, otherwise the theme's <c>text</c> token.</summary>
-    public SKColor TextColor => _box.Style.Color.Equals(DefaultColor) ? Color("text", _box.Style.Color.ToSK()) : _box.Style.Color.ToSK();
-
-    // 스타일이 color 를 정하지 않았을 때의 값(글자색은 상속되지 않는다)
-    private static readonly DvColor DefaultColor = new ComputedStyle().Color;
+    public SKColor TextColor => _box.Style.Color.ToSK();
 
     /// <summary>Gets the element's font size from its style (<c>font-size</c>).</summary>
     public float FontSize => _box.Style.FontSize;

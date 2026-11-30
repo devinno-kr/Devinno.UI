@@ -192,7 +192,9 @@ public sealed class ComputedStyle
     public (float X, float Y)? BackgroundOffset { get; set; }
 
     /// <summary>
-    /// Text color (icon color for icons). Style key <c>color</c>. Default <c>#222222</c> (opaque).
+    /// Text color (icon color for icons). Style key <c>color</c>. Not inherited from the parent.
+    /// The layout engine starts every element with the theme's <c>text</c> token, so an element without <c>color</c> follows the theme;
+    /// a <see cref="ComputedStyle"/> created directly starts at <c>#222222</c> (opaque).
     /// If the color cannot be parsed, the declaration is ignored and the previous value remains.
     /// </summary>
     public DvColor Color { get; set; } = new(0x22, 0x22, 0x22, 255);

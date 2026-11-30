@@ -24,7 +24,7 @@ Any other key is ignored at run time, and the build reports it as warning [DVML0
 | `background-image` | `url(path)` (quotes optional) or `none` | None. A picture behind the content ([background picture](#style-values)) |
 | `background-size` | `cover` · `contain` · `fill` (`100% 100%` = `fill`) · `natural` | `cover` |
 | `background-image-offset` | `X Y` in px (one value = both) | With `natural` only: where the picture's top-left corner goes, from the box's top-left corner. Without it, the picture is centered |
-| `color` | Color | `#222222` (theme-independent, not inherited) |
+| `color` | Color | `token(text)` — the theme's text color. Not inherited from the parent |
 | `font-size` | Number | 14 |
 | `font-family` | Comma list | First installed font that has all the characters; otherwise per-character fallback. **Inherited by children** |
 | `font-weight` | `normal` (400), `bold` (700) or a number 100–900 (rounded to the nearest 100). Drawn with the font's real face for that weight (the nearest face the installed font has) | 400 |
@@ -219,7 +219,7 @@ Priority, low → high:
 
 - Inline `style` is merged: only the given properties change.
 - Inline `style` beats class state styles, so to change an inline-set property on hover, use the `hover-style` attribute.
-- The only inherited styles are `font-family` and `white-space`. Everything else, `color` included, applies to the element itself only.
+- The only inherited styles are `font-family` and `white-space`. Everything else, `color` included, applies to the element itself only: text without its own `color` uses `token(text)`, whatever color its parent has.
 
 <a id="transition"></a>
 ## Transitions (`transition`)

@@ -273,7 +273,7 @@ Instead of a port name, a line end (and an instrument `tap`) can name **a point 
 - The attached box is included in the equipment's footprint for placement, and **pipes avoid it.** Vessel `side`·`top` ports also position themselves to avoid the span covered by an attached box.
 - **Keep it off a face with a connected fixed port**: an exchanger's `in2` (top) or `out2` (bottom), the `in`·`out` of a pump or valve (sides), or a port turned there by `rotate`. The box stands in front of the port, and the pipe gets a `no free path` warning. Use a free face. If none is free (an exchanger with all four ports connected), show the number as an instrument's `value` ([`DvInstrument`](#dvinstrument)) or in a `DvAttach` on an empty symbol beside the equipment ([small symbols](dvml-process-equipment.md#symbol-drawing-marks)).
 - Buttons and inputs inside work exactly as on an ordinary screen (`onclick` is a screen VM method).
-- **Set text color with classes** (`label`, `caption`, `title`, `muted`, etc. — they follow the theme). Text without a class is dark regardless of the theme and is invisible on a dark background.
+- **Style text with classes** (`label`, `caption`, `title`, `muted`, etc. — they follow the theme). Text without a class or `color` uses the theme's `token(text)`.
 - Do not overlay absolutely positioned boxes on the diagram instead: pipes cannot route around them.
 
 ```xml

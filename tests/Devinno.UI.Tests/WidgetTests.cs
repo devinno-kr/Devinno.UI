@@ -164,6 +164,17 @@ public class WidgetTests
         Assert.Equal(new SKColor(0xff, 0, 0), inks[1]);
     }
 
+    // 직접 준 #222222 도 그 값 그대로(기본값과 같은 색이라고 테마 색으로 바뀌지 않는다)
+    [Fact]
+    public void TextColor_KeepsExplicit222222()
+    {
+        var r = new ComponentRegistry();
+        r.RegisterWidget<Ink>("Ink");
+        var s = new DvSurface("<DvScreen><Ink style=\"color:#222222\"/></DvScreen>", new Vm(), DvTheme.Dark, r);
+        using (Render(s)) { }
+        Assert.Equal(new SKColor(0x22, 0x22, 0x22), ((Ink)Boxes(s, "Ink").Single().Widget!).Text);
+    }
+
     [Fact]
     public void PaintException_IsReportedOnce_AndScreenStillPaints()
     {

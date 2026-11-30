@@ -63,7 +63,13 @@ public sealed partial class LayoutEngine
     {
         _theme = theme;
         _strings = strings;
+        _textColor = (theme ?? DvTheme.Default).TryResolve("text", out var raw) && DvColor.TryParse(raw, out var c) ? c : new ComputedStyle().Color;
     }
+
+    // color 를 정하지 않은 요소의 글자색 = 테마 text 토큰(부모에게서 물려받지 않는다)
+    private readonly DvColor _textColor;
+
+    private ComputedStyle ParseStyle(string? decls) => StyleParser.ParseInto(new ComputedStyle { Color = _textColor }, decls);
 
     /// <summary>
     /// Binds the element tree to the view model to build a box tree, and arranges the root in the area (0, 0, <paramref name="width"/>, <paramref name="height"/>).
@@ -116,7 +122,7 @@ public sealed partial class LayoutEngine
                     TagSchema.WarnRenamed(def.Template);
             _widgets.Begin();
             _videos.Begin();
-            var box = Build(root, vm, registry, 0) ?? new LayoutBox { Node = root, Style = new ComputedStyle() };
+            var box = Build(root, vm, registry, 0) ?? new LayoutBox { Node = root, Style = ParseStyle(null) };
             _widgets.End();
             _videos.End();
 
@@ -469,7 +475,7 @@ public sealed partial class LayoutEngine
             : null;
         var inline = ResolveStyle(r.Raw("style"), vm);
         var baseDecls = StyleSheet.Join(sugar, classBase, attrDecls, inline);
-        var style = StyleParser.Parse(baseDecls);
+        var style = ParseStyle(baseDecls);
         var box = new LayoutBox
         {
             Node = node, Style = style, ItemScope = vm as ItemScope ?? _rootItemScope, Instance = NextInstance(_rootInstance ?? node),
@@ -486,7 +492,7 @@ public sealed partial class LayoutEngine
             var own = r.Raw(attr) is { } raw ? ResolveStyle(raw, vm) : null;
             if (cls is null && own is null)
                 return null;
-            return StyleParser.Parse(StyleSheet.Join(sugar, classBase, cls, attrDecls, inline, own));
+            return ParseStyle(StyleSheet.Join(sugar, classBase, cls, attrDecls, inline, own));
         }
 
         box.StyleHover = State(rule => rule.Hover, "hover-style");

@@ -4645,9 +4645,11 @@ var min = TagSchema.Find("DvGauge", "min"); // Kind = Number, Default = "0"
             <c>background-size: natural</c> 일 때 그림의 왼쪽 위 모서리 자리 — 상자 왼쪽 위에서 px. 스타일 키 <c>background-image-offset: X Y</c>
             (값 하나면 둘 다). 판 둘레 여백이 왼쪽 16, 위 12 px 인 그림이면 <c>-16 -12</c>. 기본 <see langword="null" /> = 그림을 상자 가운데에.
             다른 <c>background-size</c> 값과 함께면 무시한다(Trace 경고).
-            </summary></member><member name="P:Devinno.UI.Styling.ComputedStyle.Color" en-hash="ead12d73a26dab7e">
+            </summary></member><member name="P:Devinno.UI.Styling.ComputedStyle.Color" en-hash="918f3b31a4529ef3">
             <summary>
-            글자색(아이콘은 아이콘 색). 스타일 키 <c>color</c>. 기본값 <c>#222222</c>(불투명).
+            글자색(아이콘은 아이콘 색). 스타일 키 <c>color</c>. 부모에게서 물려받지 않습니다.
+            레이아웃 엔진은 모든 요소를 테마의 <c>text</c> 토큰 색으로 시작하므로, <c>color</c> 가 없는 요소는 테마를 따릅니다.
+            직접 만든 <see cref="T:Devinno.UI.Styling.ComputedStyle" /> 는 <c>#222222</c>(불투명)로 시작합니다.
             해석할 수 없는 색이면 선언이 무시되고 이전 값이 남습니다.
             </summary>
         </member><member name="P:Devinno.UI.Styling.ComputedStyle.Opacity" en-hash="f7920d16977dbe34">

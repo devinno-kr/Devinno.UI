@@ -223,7 +223,7 @@ When the screen redraws after a VM change is in [what to call after an update](l
 
 **Text details:**
 
-- `DvLabel` defaults to `top-left` and `#222222`, so give it a `color`, and a size with `content-align` when it must sit in a region.
+- `DvLabel` defaults to `top-left` and the theme's `token(text)`. Over a picture, give it a `color` that reads on that picture, and a size with `content-align` when it must sit in a region.
 - `align-items:baseline` does not exist. For a value with a unit, use `align-items:end` and lift the small text with `padding-bottom`. The amount depends on the font sizes, so tune it on a render.
 
 **Dialogs.** Built-in boxes and the keypad use the theme look, not your images ([built-in boxes](dvml-dialogs.md#builtin-boxes)). They work on top of an image screen but may not match it, so show the user early. `App.InputNumber` opens the keypad at once, and the keypad covers the lower part of the screen. While it slides, it takes all presses.

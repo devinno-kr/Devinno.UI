@@ -165,6 +165,26 @@ public class DesignSystemTests
         Assert.Equal(Hex("#abcdef"), root.Children[1].Style.Color);
     }
 
+    // color 를 정하지 않은 요소의 글자색 = 테마 text 토큰(부모에게서 물려받지 않음), 상태 스타일도 같음
+    [Theory]
+    [InlineData("light")]
+    [InlineData("dark")]
+    [InlineData("none")]
+    public void Unset_color_is_theme_text_token(string which)
+    {
+        var theme = which switch { "light" => DvTheme.Light, "dark" => DvTheme.Dark, _ => null };
+        Assert.True((theme ?? DvTheme.Default).TryGet("text", out var raw));
+        var text = Hex(raw);
+        var root = Lay(
+            "<DvScreen><DvBox style=\"color:#ff0000\"><DvLabel text=\"a\" hover-style=\"background:#000000\"/></DvBox>" +
+            "<DvLabel text=\"b\" style=\"color:#222222\"/><DvLabel class=\"caption\" text=\"c\"/></DvScreen>", theme: theme);
+        Assert.Equal(text, ByText(root, "a").Style.Color);
+        Assert.Equal(text, ByText(root, "a").StyleHover!.Color);
+        Assert.Equal(Hex("#222222"), ByText(root, "b").Style.Color);
+        Assert.True((theme ?? DvTheme.Default).TryGet("text-muted", out var muted));
+        Assert.Equal(Hex(muted), ByText(root, "c").Style.Color);
+    }
+
     [Fact]
     public void Class_hover_creates_hover_style_and_hover_style_attribute_still_wins()
     {
