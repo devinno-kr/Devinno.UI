@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.6 — 2026-11-30
+
+Text without a color now follows the theme. One look change for existing screens: an element with no `color` (from a class, `style` or state style) draws in the theme's `token(text)` instead of a fixed `#222222`.
+
+### Changed
+
+- The default text color is the theme's `token(text)`, so a bare `<DvLabel>` or a plain `<DvButton>` is readable on the dark default theme. `color` is still not inherited from the parent, and an unreadable `color` value now leaves `token(text)`.
+
+### Fixed
+
+- `DvWidgetContext.TextColor` returned the theme's text color for an element whose `color` was set to `#222222` on purpose; it now returns the set color.
+
 ## 0.9.5 — 2026-11-27
 
 Lines, arrows, polygons and ellipses for any screen, colored by the theme and by values. One API change: `ComputedStyle.BorderDashed` becomes `ComputedStyle.BorderStyle`; markup is unchanged.
