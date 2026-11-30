@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.10.0 — 2026-11-30
+
+Every built-in control shows hover, press and disabled the same way, and alarms use one look for every priority. Existing screens change look: hover and press on every control, disabled controls, the fill of checked boxes and similar marks, and alarm banners and chips.
+
+### Added
+
+- Theme tokens `alarm-chip` and `alarm-chip-fg`: the priority chip on `DvAlarmBanner`. Every built-in theme uses a white chip with dark letters (`#ffffff`, `#111827`); a theme made from scratch with `new DvTheme(...)` defines them too.
+
+### Changed
+
+- One rule for hover and press on every built-in control: buttons of every variant (latching too), segment, list and tree items, tabs, expander headers, the check box and radio box, the toggle track, the slider and knob handle, grid rows and dropdown rows (hover) and keyboard keys (press). Hover lays the text color of that face over it at `overlay.hover`, press lays black at `overlay.press`; the border, text and shape stay. A press now shows on every button on a touch screen, and the danger button no longer turns solid red on hover. The per-class `:hover`/`:press` rules of the built-in sheet are gone; an element or theme sheet with its own `hover-style`/`press-style` or `.x:hover`/`.x:press` is still drawn as written.
+- Disabled elements keep their normal look and are dimmed once to `opacity.disabled` together with everything inside them, instead of per-control disabled colors. `disabled-style` still replaces the look. A disabled read-only input shows no dashed border.
+- Everything that puts `primary-fg` on a fill now fills with `primary-press`, like the primary button: checked boxes, grid check cells and primary button cells, done step dots, strong-selected segment, list and tree items, select box rows, the picker and filter OK buttons and the keyboard's done key. On `Dark` these were light blue under white text (2.54:1).
+- `primary-hover` and `grid-row-hover` are no longer used by built-in drawing (the state layer replaces them); they stay in every theme for your own styles.
+- `DvWidgetContext.StateOverlay` presses with black at `overlay.press` (it used the text color) and leaves a disabled widget's fill unchanged, since the painter dims the whole element.
+- `DvSelectBox` rows are buttons, so they show hover and press like every other control.
+- `Light`: `text-muted` is `#5f6f85`, so muted text on the page background reads at 4.5:1.
+- Alarm text is white for every priority in every built-in theme: `alarm-major-fg` is `#ffffff` in all four themes and `alarm-minor-fg` in `Carbon`. `alarm-minor` is `#2563eb` in `Light` and `Dark`, and `alarm-major` in `Graphite` is the same amber as `Light` and `Dark` (`#f59e0b`).
+- `DvAlarmList` priority chips draw their text over an outline in a darker shade of the chip color, so white text stays readable on amber.
+- The priority chip on `DvAlarmBanner` is the same chip for every priority (`alarm-chip` fill, `alarm-chip-fg` letters) instead of the inverted `alarm-*-fg` fill, which made the major chip dark and the others light.
+
 ## 0.9.6 — 2026-11-30
 
 Text without a color now follows the theme. One look change for existing screens: an element with no `color` (from a class, `style` or state style) draws in the theme's `token(text)` instead of a fixed `#222222`.
