@@ -4452,9 +4452,7 @@ var min = TagSchema.Find("DvGauge", "min"); // Kind = Number, Default = "0"
             <summary><c>primary</c>: 주 동작 버튼. 테마의 <c>primary</c> 계열 색 배경입니다.</summary>
         </member><member name="F:Devinno.UI.Styles.Variant.Secondary" en-hash="a4faaefcc8131fe2">
             <summary><c>secondary</c>: 보조 동작 버튼. 표면색 배경에 테두리가 있습니다.</summary>
-        </member><member name="F:Devinno.UI.Styles.Variant.Danger" en-hash="9a97459f779076ad">
-            <summary><c>danger</c>: 위험한 동작(정지·삭제 등) 버튼. <c>tone-danger</c> 계열 색입니다.</summary>
-        </member><member name="F:Devinno.UI.Styles.Variant.Ghost" en-hash="1477feccd9b16a5e">
+        </member><member name="F:Devinno.UI.Styles.Variant.Danger" en-hash="26ce0595891da002"><summary><c>danger</c>: 위험한 동작(정지·삭제 등)용 버튼. <c>alarm-critical</c> 로 채우고 글자는 <c>alarm-critical-fg</c>.</summary></member><member name="F:Devinno.UI.Styles.Variant.Ghost" en-hash="1477feccd9b16a5e">
             <summary><c>ghost</c>: 배경 없는 버튼. 덜 중요한 동작에 씁니다.</summary>
         </member><member name="T:Devinno.UI.Styles.ButtonSize" en-hash="bf4121699f7c1fb0">
             <summary>

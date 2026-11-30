@@ -401,10 +401,9 @@ public sealed partial class Painter
                 fg = ThemeColor("text");
                 border = ThemeColor("border-strong");
                 break;
-            case "danger":
-                bg = ThemeColor("tone-danger-soft");
-                fg = ThemeColor("tone-danger-fg");
-                border = ThemeColor("tone-danger");
+            case "danger": // DvButton variant="danger" 와 같은 채움
+                bg = ThemeColor("alarm-critical");
+                fg = ThemeColor("alarm-critical-fg");
                 break;
             case "ghost":
                 bg = SKColors.Transparent;

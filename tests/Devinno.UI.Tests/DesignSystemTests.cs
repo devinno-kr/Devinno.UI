@@ -201,7 +201,7 @@ public class DesignSystemTests
         var root = Lay("<DvScreen><DvButton variant=\"danger\" text=\"A\"/><DvButton text=\"B\"/></DvScreen>",
             theme: DvTheme.Dark);
         var danger = root.Children[0];
-        Assert.Equal(Hex("#ef44441f"), danger.Style.Background);
+        Assert.Equal(Hex("#dc2626"), danger.Style.Background); // 위험 버튼 = alarm-critical 채움
         Assert.Null(danger.StyleHover); // hover·누름은 상태 덮개(그리는 코드) — 버튼 종류별 :hover 규칙 없음
         var plain = root.Children[1];
         Assert.Null(plain.Style.Background);

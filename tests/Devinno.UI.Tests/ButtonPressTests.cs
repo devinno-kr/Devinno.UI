@@ -79,7 +79,7 @@ public class ButtonPressTests
     [MemberData(nameof(Variants))]
     public void Hover_and_press_keep_the_border(string name, string variant)
     {
-        if (variant is not ("secondary" or "danger")) // 테두리가 있는 버튼 — 덮개는 테두리 안쪽 면만
+        if (variant is not "secondary") // 테두리가 있는 버튼 — 덮개는 테두리 안쪽 면만
             return;
         var (_, edge, _) = Look(Markup(variant), Theme(name));
         Assert.Equal(edge[0], edge[1]);

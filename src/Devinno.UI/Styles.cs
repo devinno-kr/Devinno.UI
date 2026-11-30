@@ -128,7 +128,7 @@ public static class Styles
         public const string Primary = "primary";
         /// <summary><c>secondary</c>: secondary action button. Surface-color background with a border.</summary>
         public const string Secondary = "secondary";
-        /// <summary><c>danger</c>: button for dangerous actions (stop, delete, etc.). Uses the <c>tone-danger</c> color family.</summary>
+        /// <summary><c>danger</c>: button for dangerous actions (stop, delete, etc.). Filled with <c>alarm-critical</c> and <c>alarm-critical-fg</c> text.</summary>
         public const string Danger = "danger";
         /// <summary><c>ghost</c>: button without a background. Used for less important actions.</summary>
         public const string Ghost = "ghost";

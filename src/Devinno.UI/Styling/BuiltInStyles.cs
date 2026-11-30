@@ -49,7 +49,7 @@ public static class BuiltInStyles
         .btn-lg       { min-height: token(control.lg); padding: 0 24; font-size: 16 }
         .btn-primary  { background: token(primary-press); color: token(primary-fg) }
         .btn-secondary       { background: token(surface-raised); color: token(text); border: 1 token(border-strong) }
-        .btn-danger       { background: token(tone-danger-soft); color: token(tone-danger-fg); border: 1 token(tone-danger) }
+        .btn-danger       { background: token(alarm-critical); color: token(alarm-critical-fg) }
         .btn-ghost       { background: transparent; color: token(text-muted) }
 
         /* 래칭 버튼 (DvButton value="{Bind …}") 켜짐 */
