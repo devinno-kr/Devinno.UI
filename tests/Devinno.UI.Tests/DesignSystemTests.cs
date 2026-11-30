@@ -202,7 +202,7 @@ public class DesignSystemTests
             theme: DvTheme.Dark);
         var danger = root.Children[0];
         Assert.Equal(Hex("#ef44441f"), danger.Style.Background);
-        Assert.NotNull(danger.StyleHover);
+        Assert.Null(danger.StyleHover); // hover·누름은 상태 덮개(그리는 코드) — 버튼 종류별 :hover 규칙 없음
         var plain = root.Children[1];
         Assert.Null(plain.Style.Background);
         Assert.Null(plain.StyleHover);

@@ -248,7 +248,7 @@ A button; with `value` it is a latching (on/off) button.
 - `icon="fa-floppy-disk"`: icon size = `font-size`, color = `color`. An icon alone without text is fine. Icon names: [icons](dvml-app.md#icons).
 - A bound `variant` gives the same look as the literal. A null or empty bound value = no `variant`. Any other word = no `variant` (a latching button keeps `btn btn-secondary`) + Trace warning — `variant="foo"` does not add `.btn-foo`; style your own class with `class`. Changes apply on `Invalidate()`.
 - Press handling, `hold` and `disabled`: [click](dvml-language.md#click) · [hold](dvml-language.md#hold) · [disabled](dvml-language.md#disabled).
-- **Latching (`value`)**: each press flips the bool and writes it to the VM. On = pressed look (`.btn-on`, `primary` background). Without `variant` the look is `secondary`.
+- **Latching (`value`)**: each press flips the bool and writes it to the VM. On = the primary button's fill (`.btn-on`, `primary-press` background). Without `variant` the look is `secondary`.
 - One-way `value="{AutoMode}"` only shows the on state and does not write.
 - Reject a flip with `onbeforecommit` = `bool M(bool)` ([onbeforecommit](dvml-language.md#onbeforecommit)). `onclick`, if present, runs after the value is written. With `hold`, it flips only on a long press.
 - A set of independently toggled buttons = latching buttons side by side in a `DvRow`.
@@ -403,7 +403,7 @@ Box + text.
 - Default size: box 24 + gap 10 + text, height 40 or more.
 - Toggles when **the whole element, including the text**, is pressed. Stacked vertically, the full row width is the press target.
 - Value, writing and `onbeforecommit` (`bool M(bool)`) are those of `DvToggle`. A one-way or fixed value only displays. With only `id` and no `value`, the handle holds the value ([handles](dvml-code.md#handles)).
-- Look `.checkbox` (the box is drawn in the 34 left padding, `min-height:40`). On = `primary` fill + check mark; off = `surface` + `border-strong` border; disabled = translucent + dimmed text.
+- Look `.checkbox` (the box is drawn in the 34 left padding, `min-height:40`). On = `primary-press` fill + check mark; off = `surface` + `border-strong` border; hover and press = the state layer on the box ([state styles](dvml-style.md#state-styles)); disabled = the whole control translucent.
 - No three-state (middle bar).
 
 **Example**
@@ -620,7 +620,7 @@ Shows the current step of a process or batch sequence. Display only; pressing do
 **Behavior**
 - Default size: 96 width per step (min 200) × 64.
 - `current` counts **from 1** (matches PLC step numbers). `0` = all waiting; greater than the count = all done. Earlier steps are done (check mark), later steps waiting.
-- Look: an equal-width cell per step, a circle (diameter 28) + name below (ellipsis if longer than the cell). Done = `primary` fill + check; in progress = `primary` border + bold number and name; waiting = `border-strong` border + dimmed number and name. Lines between circles are `primary` only for passed segments.
+- Look: an equal-width cell per step, a circle (diameter 28) + name below (ellipsis if longer than the cell). Done = `primary-press` fill + check; in progress = `primary` border + bold number and name; waiting = `border-strong` border + dimmed number and name. Lines between circles are `primary` only for passed segments.
 
 **Example**
 ```xml

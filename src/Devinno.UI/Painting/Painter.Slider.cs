@@ -9,21 +9,13 @@ namespace Devinno.UI.Painting;
 public sealed partial class Painter
 {
     // DvSlider — 막대(두께 6, gauge-track) + 최솟값 쪽부터 손잡이까지 채움(knob-fill) + 손잡이(지름 24, surface 채움 + 채움색 테두리).
-    // show-value 면 손잡이 위(가로)·오른쪽(세로)에 값(+unit). 누르는 중·올라감 = 손잡이 둘레 옅은 원, 비활성 = 전체를 한 번에 흐리게.
-    private void PaintSlider(SKCanvas canvas, LayoutBox box, InteractionState? state)
-    {
-        var save = BeginDisabled(canvas, box);
-        PaintSliderParts(canvas, box, state);
-        canvas.RestoreToCount(save);
-    }
-
-    private void PaintSliderParts(SKCanvas canvas, LayoutBox box, InteractionState? state)
+    // show-value 면 손잡이 위(가로)·오른쪽(세로)에 값(+unit). 올라감·누름 = 손잡이 면에 상태 덮개, 비활성 = 상자 전체를 한 번에 흐리게(PaintAt).
+    private void PaintSlider(SKCanvas canvas, LayoutBox box, ComputedStyle st, InteractionState? state)
     {
         const float bar = 6f;
         var (min, max) = SliderMetrics.Track(box);
         var at = SliderMetrics.PointAt(box, box.KnobValue);
         const byte a = 0xff;
-        var hot = !box.Disabled && state is not null && (ReferenceEquals(state.Press, box) || ReferenceEquals(state.Hover, box));
         var fill = ThemeColor("knob-fill").WithAlpha(a);
         // 읽기 전용 — 손잡이가 다니는 길 둘레 점선
         PaintReadOnlyEdge(canvas, box, new SKRect(MathF.Min(min.X, max.X) - SliderMetrics.Thumb, MathF.Min(min.Y, max.Y) - SliderMetrics.Thumb,
@@ -36,14 +28,8 @@ public sealed partial class Painter
         canvas.DrawLine(min, at, p);
 
         p.StrokeCap = SKStrokeCap.Butt;
-        if (hot) // 올라감·누름 = 손잡이 바깥 반투명 원(누르는 영역을 보여 줌)
-        {
-            p.Style = SKPaintStyle.Fill;
-            p.Color = fill.WithAlpha(Roles.Alpha("alpha.selected"));
-            canvas.DrawCircle(at, SliderMetrics.Thumb + 8f, p);
-        }
         p.Style = SKPaintStyle.Fill;
-        p.Color = ThemeColor("surface").WithAlpha(a);
+        p.Color = Layered(ThemeColor("surface").WithAlpha(a), StateLayerColor(box, st.Color.ToSK(), state));
         canvas.DrawCircle(at, SliderMetrics.Thumb, p);
         p.Style = SKPaintStyle.Stroke;
         p.StrokeWidth = 3f; // 손잡이 링 — 상태로 굵어지지 않는다(H4)

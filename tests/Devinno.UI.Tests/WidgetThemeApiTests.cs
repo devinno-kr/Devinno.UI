@@ -44,13 +44,13 @@ public class WidgetThemeApiTests
     }
 
     [Fact]
-    public void State_overlay_leaves_an_idle_widget_unchanged_and_dims_a_disabled_one()
+    public void State_overlay_leaves_an_idle_or_disabled_widget_unchanged()
     {
+        // 비활성은 그리는 코드가 요소 전체를 opacity.disabled 로 흐리게 한다 — 위젯 색은 그대로
         var fill = new SKColor(0x10, 0x20, 0x30);
         Render(DvTheme.Dark);
         Assert.Equal(fill, Probe.SeenOverlay);
         Render(DvTheme.Dark, "disabled=\"true\"");
-        var expected = ThemeResolver.Number(DvTheme.Dark, "opacity.disabled") * 255;
-        Assert.InRange(Probe.SeenOverlay.Alpha, expected - 1, expected + 1);
+        Assert.Equal(fill, Probe.SeenOverlay);
     }
 }

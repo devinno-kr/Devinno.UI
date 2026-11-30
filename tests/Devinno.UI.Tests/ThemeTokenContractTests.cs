@@ -64,6 +64,8 @@ public class ThemeTokenContractTests
         ("Painting/Painter.Alarms.cs", "Mix(comm, SKColors.Black, 0.35f)", "blink-off shade derived from the comm-alarm token"),
         ("Painting/Painter.Alarms.cs", "Mix(prio, SKColors.Black, 0.35f)", "blink-off shade derived from the alarm token"),
         ("Painting/Painter.Alarms.cs", "Mix(prio, SKColors.Black, 0.55f)", "list chip text outline derived from the alarm token"),
+        ("Painting/Painter.cs", "SKColors.Black.WithAlpha(Roles.Alpha(\"overlay.press\"))", "press state layer: black at the overlay.press token (interaction state standard)"),
+        ("Editing/SoftKeyboard.cs", "SKColors.Black.WithAlpha(Roles.Alpha(\"overlay.press\"))", "pressed key: the same black press state layer"),
         ("Painting/Painter.Gauge.cs", "new SKColor(0, 0, 0, 0x60)", "needle drop shadow"),
         ("Painting/Painter.Grid.cs", "new SKColor(0xff, 0xff, 0xff, 0x66)", "lamp cell gloss highlight on top of the lit color"),
         ("Painting/Painter.Grid.cs", "SKColors.Transparent", "ghost button background"),

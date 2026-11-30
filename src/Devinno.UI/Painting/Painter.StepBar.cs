@@ -46,7 +46,7 @@ public sealed partial class Painter
             var now = step == current;
 
             p.Style = SKPaintStyle.Fill;
-            p.Color = done ? primary : ThemeColor("surface");
+            p.Color = done ? ThemeColor("primary-press") : ThemeColor("surface");
             canvas.DrawCircle(cx, cy, dot / 2f, p);
             if (!done)
             {

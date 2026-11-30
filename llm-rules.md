@@ -162,7 +162,7 @@ Knowing how mistakes show up finds the cause quickly when you look at the result
 | A scroll list does not scroll and fully expands | The scroll box size is not constrained, or `grow="1"` is given but a non-flex box (`DvBox`, `DvScreen`) sits in the parent chain | — | `style="max-height:320; overflow:scroll"`, or connect from `DvPageFrame` down with `DvStack`/`DvCard` and `grow="1"` — [scroll checklist](dvml-layout.md#scroll-checklist) |
 | Attribute `width="100"` has no effect | A class on the same element with `width` wins: the attributes `width`, `height`, `grow` and layout sugar attributes have the lowest priority | — | Write it in the inline `style` — [priority](dvml-style.md#priority) |
 | A class's `:hover` does not show | The same property in the inline `style` beats even class state styles | — | Give per-state values with the `hover-style` attribute |
-| A disabled button shows no hover/press look | Normal: when disabled (including inherited) hover/press styles are not used; only `disabled-style` (or the default look) | — | [disabled](dvml-language.md#disabled) |
+| A disabled button shows no hover/press look | Normal: when disabled (including inherited) hover/press styles are not used; only `disabled-style` (or the normal look dimmed to `opacity.disabled`) | — | [disabled](dvml-language.md#disabled) |
 | XML parse error on `&` or `<` | XML special characters | DVML001 | In text write `&amp;` and `&lt;`; in attributes `"` as `&quot;` — [markup basics](dvml-language.md#markup-basics) |
 
 **Behavior**

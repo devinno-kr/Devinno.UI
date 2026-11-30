@@ -12,29 +12,23 @@ public sealed partial class Painter
     internal const float CheckSize = 24f;
 
     // DvCheckBox·DvRadio — 왼쪽 상자/원(세로 가운데). 켜짐 = primary 채움 + ✓(체크)·가운데 점(라디오), 꺼짐 = surface + border-strong 테두리.
-    // 그리드 체크 셀과 같은 색. 누르는 중·올라감 = 테두리 색만 primary(두께 그대로), 비활성 = 전체를 한 번에 흐리게.
-    private void PaintCheck(SKCanvas canvas, LayoutBox box, InteractionState? state)
-    {
-        var save = BeginDisabled(canvas, box);
-        PaintCheckParts(canvas, box, state);
-        canvas.RestoreToCount(save);
-    }
-
-    private void PaintCheckParts(SKCanvas canvas, LayoutBox box, InteractionState? state)
+    // 그리드 체크 셀과 같은 색. 올라감·누름 = 상자에 상태 덮개(테두리·표시는 그대로), 비활성 = 상자 전체를 한 번에 흐리게(PaintAt).
+    private void PaintCheck(SKCanvas canvas, LayoutBox box, ComputedStyle st, InteractionState? state)
     {
         var rect = box.Rect;
         var b = SKRect.Create(rect.Left, rect.MidY - CheckSize / 2f, CheckSize, CheckSize);
         var radio = box.Node.Tag == "DvRadio";
         var radius = radio ? CheckSize / 2f : Roles.Number("radius.xs");
         const byte a = 0xff;
-        var hot = !box.Disabled && state is not null && (ReferenceEquals(state.Press, box) || ReferenceEquals(state.Hover, box));
+        // 덮개 색 = 그 면 위 글자색 — 켜진 체크 상자는 체크 표시(primary-fg), 그 밖에는 라벨 글자색
+        var layer = StateLayerColor(box, box.ToggleOn && !radio ? ThemeColor("primary-fg") : st.Color.ToSK(), state);
         var primary = ThemeColor("primary").WithAlpha(a);
         PaintReadOnlyEdge(canvas, box, b, radius);
 
         using var p = new SKPaint { IsAntialias = true };
         if (box.ToggleOn && !radio)
         {
-            p.Color = primary;
+            p.Color = Layered(ThemeColor("primary-press").WithAlpha(a), layer);
             canvas.DrawRoundRect(b, radius, radius, p);
             using var ip = new SKPaint { IsAntialias = true, Color = ThemeColor("primary-fg").WithAlpha(a) };
             if (IconFont.TryResolve("fa-check", out var glyph))
@@ -42,11 +36,11 @@ public sealed partial class Painter
             return;
         }
 
-        p.Color = ThemeColor("surface").WithAlpha(a);
+        p.Color = Layered(ThemeColor("surface").WithAlpha(a), layer);
         canvas.DrawRoundRect(b, radius, radius, p);
         p.Style = SKPaintStyle.Stroke;
-        p.StrokeWidth = Roles.Stroke("outline"); // 상태로 굵어지지 않는다 — 올라감·누름·켜짐은 색만(H4)
-        p.Color = box.ToggleOn || hot ? primary : ThemeColor("border-strong").WithAlpha(a);
+        p.StrokeWidth = Roles.Stroke("outline"); // 상태로 바뀌지 않는다 — 테두리 색은 값(켜짐)만 따른다
+        p.Color = box.ToggleOn ? primary : ThemeColor("border-strong").WithAlpha(a);
         var inset = p.StrokeWidth / 2f;
         var sb = SKRect.Inflate(b, -inset, -inset);
         canvas.DrawRoundRect(sb, radius - inset, radius - inset, p);

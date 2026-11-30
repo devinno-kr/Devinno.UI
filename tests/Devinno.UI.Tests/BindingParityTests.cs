@@ -51,7 +51,7 @@ public class BindingParityTests
         Assert.Equal(lit.Style.Padding.Left, bound.Style.Padding.Left);
         Assert.Equal(lit.Style.FontSize, bound.Style.FontSize);
         Assert.Equal(lit.Style.Bold, bound.Style.Bold);
-        Assert.NotNull(bound.StyleHover);
+        Assert.Equal(lit.Style.Background, bound.Style.Background);
         Assert.Equal(lit.Rect, bound.Rect);
     }
 

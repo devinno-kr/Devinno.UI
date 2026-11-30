@@ -151,7 +151,7 @@ public sealed partial class Painter
         }
         else
         {
-            using (var fp = new SKPaint { IsAntialias = true, Color = primary })
+            using (var fp = new SKPaint { IsAntialias = true, Color = PopupChrome.Tok(theme, "primary-press") })
                 canvas.DrawRoundRect(box, 3, 3, fp);
             using var mp = new SKPaint
             {
@@ -198,7 +198,7 @@ public sealed partial class Painter
             CenterText(canvas, DvStrings.Builtin(strings, key), r, fontSize, false, text);
         }
 
-        using (var op = new SKPaint { IsAntialias = true, Color = PopupChrome.Tok(theme, "primary") })
+        using (var op = new SKPaint { IsAntialias = true, Color = PopupChrome.Tok(theme, "primary-press") })
             canvas.DrawRoundRect(p.OkRect, 6, 6, op);
         CenterText(canvas, DvStrings.Builtin(strings, "dv.filter.ok"), p.OkRect, fontSize, true, PopupChrome.Tok(theme, "primary-fg"));
     }

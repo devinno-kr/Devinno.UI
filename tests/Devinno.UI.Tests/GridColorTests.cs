@@ -110,7 +110,9 @@ public class GridColorTests
         s.PointerMove(new SKPoint(150, 40 + 48 * 2 + 24)); // hover = 행 2
         using var bmp = Render(s);
         Assert.Equal(Token("grid-row-selected"), Px(bmp, NameAt(1)));
-        Assert.Equal(Red, Px(bmp, NameAt(2)));
+        // row-class 색이 hover-color 를 이긴다 — hover 는 그 색 위에 상태 덮개(글자색, overlay.hover)
+        var layer = Token("text").WithAlpha((byte)Math.Round(Devinno.UI.Styling.ThemeResolver.Number(Devinno.UI.Styling.DvTheme.Dark, "overlay.hover") * 255));
+        Assert.Equal(Devinno.UI.Painting.Painter.Layered(Red, layer), Px(bmp, NameAt(2)));
     }
 
     [Fact]

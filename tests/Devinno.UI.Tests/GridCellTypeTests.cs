@@ -92,8 +92,8 @@ public class GridCellTypeTests
         var vm = new Vm();
         vm.Rows[0].On = true;
         using var bmp = Render(Surface(vm));
-        Assert.Equal(Token("primary"), bmp.GetPixel(83, (int)Y(0) - 7));   // 체크된 상자 안(체크 표시 밖)
-        Assert.NotEqual(Token("primary"), bmp.GetPixel(83, (int)Y(1) - 7));
+        Assert.Equal(Token("primary-press"), bmp.GetPixel(83, (int)Y(0) - 7));   // 체크된 상자 안(체크 표시 밖)
+        Assert.NotEqual(Token("primary-press"), bmp.GetPixel(83, (int)Y(1) - 7));
     }
 
     [Fact]
@@ -135,7 +135,7 @@ public class GridCellTypeTests
         var vm = new Vm();
         vm.Rows[1].AckDisabled = true;
         using var bmp = Render(Surface(vm));
-        Assert.Equal(Token("primary"), bmp.GetPixel(188, (int)Y(0)));
+        Assert.Equal(Token("primary-press"), bmp.GetPixel(188, (int)Y(0)));
         Assert.Equal(Token("grid-row-alt"), bmp.GetPixel(188, (int)Y(1))); // 할 수 없는 동작 = 버튼 없음(행 배경)
     }
 

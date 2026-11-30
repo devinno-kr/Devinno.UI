@@ -16,8 +16,7 @@ public class ThemeContrastTests
             yield return ("text", bg);
         foreach (var bg in new[] { "background", "surface", "surface-raised" })
             yield return ("text-muted", bg);
-        foreach (var bg in new[] { "primary", "primary-hover", "primary-press", "tone-danger" }) // 주 버튼(평소·hover·누름)·켜진 항목·체크 표시·위험 버튼 hover
-            yield return ("primary-fg", bg);
+        yield return ("primary-fg", "primary-press"); // 흰 글자·표시를 올리는 채움 — 주 버튼·켜진 항목·체크 표시(hover·누름 덮개는 아래 시험)
         yield return ("primary", "surface-raised"); // 선택된 탭 글자
         yield return ("primary", "surface");
         yield return ("grid-header-fg", "grid-header");
@@ -70,6 +69,26 @@ public class ThemeContrastTests
     {
         foreach (var a in new[] { "alarm-critical-fg", "alarm-major-fg", "alarm-minor-fg" })
             Assert.Equal(SKColors.White, Color(Theme(name), a));
+    }
+
+    // 상태 덮개(hover = 글자색 overlay.hover, 누름 = 검정 overlay.press)를 얹은 주 버튼 위 글자도 4.5:1
+    [Theory]
+    [MemberData(nameof(Themes))]
+    public void Primary_button_text_reads_under_the_state_layers(string name)
+    {
+        var t = Theme(name);
+        var fill = Color(t, "primary-press");
+        var fg = Color(t, "primary-fg");
+        var hover = Devinno.UI.Painting.Painter.Layered(fill, fg.WithAlpha((byte)Math.Round(ThemeResolver.Number(t, "overlay.hover") * 255)));
+        var press = Devinno.UI.Painting.Painter.Layered(fill, SKColors.Black.WithAlpha((byte)Math.Round(ThemeResolver.Number(t, "overlay.press") * 255)));
+        Assert.True(Ratio(fg, hover) >= 4.5, $"{name} hover {Ratio(fg, hover):0.00}");
+        Assert.True(Ratio(fg, press) >= 4.5, $"{name} press {Ratio(fg, press):0.00}");
+    }
+
+    private static double Ratio(SKColor a, SKColor b)
+    {
+        var (x, y) = (Luminance(a), Luminance(b));
+        return (Math.Max(x, y) + 0.05) / (Math.Min(x, y) + 0.05);
     }
 
     [Theory]

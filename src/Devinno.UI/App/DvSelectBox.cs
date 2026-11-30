@@ -11,11 +11,10 @@ internal sealed class DvSelectBoxDialog : DvOkCancelDialog<int?>
         <DvDialogFrame title="{Caption}" style="width:360">
           <DvStyle>
             .sel-row { min-height: 40; padding: 0 12; content-align: middle-left; border-radius: token(radius.sm); color: token(text); font-size: token(font.body) }
-            .sel-row:hover { background: token(surface-raised) }
-            .selected, .selected:hover { background: token(primary); color: token(primary-fg) }
+            .selected { background: token(primary-press); color: token(primary-fg) }
           </DvStyle>
           <DvRepeat id="list" items="{Rows}" gap="none" style="max-height:320; overflow:scroll">
-            <DvLabel class="{Item.Class}" text="{Item.Text}" onclick="Pick"/>
+            <DvButton class="{Item.Class}" text="{Item.Text}" onclick="Pick"/>
           </DvRepeat>
           <DvRow gap="sm">
             <DvSpacer/>

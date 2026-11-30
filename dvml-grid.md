@@ -49,7 +49,7 @@ A virtualized table over an app-owned row list, with frozen columns, selection, 
 | `text-color` | color | `grid-*` token | yes | Cell text |
 | `row-color` | color | `grid-*` token | yes | First stripe color |
 | `row-alt-color` | color | `grid-*` token | yes | Second stripe color |
-| `hover-color` | color | `grid-*` token | yes | Row under the pointer |
+| `hover-color` | color | state layer | yes | Row under the pointer. Without it the row keeps its color with the text color laid over at `overlay.hover` ([state styles](dvml-style.md#state-styles)) |
 | `selected-color` | color | `grid-*` token | yes | Selected rows |
 | `line-color` | color | `grid-*` token | yes | Grid lines |
 | `summary-color` | color | `grid-*` token | yes | Summary band background |
@@ -265,7 +265,7 @@ public string? ValueClass => Value > Hi ? "over" : null;
 ```
 
 - Grid classes use **only** `background` (solid color), `background-color`, `color`, `font-weight` (600 or more = bold, otherwise normal).
-- Background priority: `cell-class` > selection > `row-class` > hover > stripe.
+- Background priority: `cell-class` > selection > `row-class` > stripe. The row under the pointer gets the hover layer over that color; `hover-color` replaces it on a row without `row-class`.
 - Unknown classes are ignored.
 - Classes are read at draw time: call `Repaint()` when the value changes.
 

@@ -390,11 +390,11 @@ internal sealed class SoftKeyboard
         {
             var isDone = k.Id == Done;
             var on = k.Id == Shift && _shift;
-            var fill = isDone ? primary : k.Special || on ? spBg : keyBg;
+            var fill = isDone ? Tok("primary-press") : k.Special || on ? spBg : keyBg;
             if (on)
                 fill = primary.WithAlpha(0x40);
-            if (k.Id == pressed)
-                fill = Darken(fill);
+            if (k.Id == pressed) // 상태 덮개 — 누름 = 검정(상호작용 상태 기준)
+                fill = Painting.Painter.Layered(fill, SKColors.Black.WithAlpha(Roles.Alpha("overlay.press")));
             if (!k.Enabled)
                 fill = fill.WithAlpha(Roles.Alpha("alpha.dim"));
 
@@ -432,9 +432,5 @@ internal sealed class SoftKeyboard
         var range = lo is null && hi is null ? "" : $"{lo} ~ {hi}";
         return Painting.Painter.WithUnit(range, n.Unit).Trim();
     }
-
-    private static SKColor Darken(SKColor c)
-        => new((byte)(c.Red * 0.85f), (byte)(c.Green * 0.85f), (byte)(c.Blue * 0.85f), c.Alpha);
-
     private static float Baseline(SKRect r, SKFont f) => r.MidY - (f.Metrics.Ascent + f.Metrics.Descent) / 2f;
 }

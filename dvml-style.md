@@ -143,7 +143,7 @@ Sets where the text (and button icon) of `DvLabel`/`DvButton`/`DvCheckBox`/`DvRa
 | Surface | `.page` (background gradient + padding 24) `.card` (surface, border, radius 16, shadow, padding) `.card-flat` (card without shadow) `.dialog` (`DvDialogFrame` frame: `surface-overlay`, border, `radius.lg` 16, shadow, padding `spacing.xl` 24) | |
 | Chip | `.chip` | Small text (weight 500) + rounded background |
 | Button | `.btn` `.btn-primary` `.btn-secondary` `.btn-danger` `.btn-ghost` `.btn-sm` `.btn-lg` | Added automatically by `DvButton` `variant`/`size`. Height = `control.md` (`sm` `control.sm`, `lg` `control.lg`), one line, weight `weight.strong` |
-| Latching / segment | `.btn-on` `.segment` `.segment-item` `.segment-item-on` | `.btn-on` when a latching button is on; the others added automatically to `DvSegment` and its items. A segment is as tall as a button and an input. The chosen item is a raised outlined chip with bold `primary` text on a track in the `background` color (`look.selection: quiet`, every built-in theme), or filled with `primary` when a theme sets `look.selection: strong`. Every item is as wide as its text in the chosen item's weight, so moving the choice does not shift the items |
+| Latching / segment | `.btn-on` `.segment` `.segment-item` `.segment-item-on` | `.btn-on` when a latching button is on; the others added automatically to `DvSegment` and its items. A segment is as tall as a button and an input. The chosen item is a raised outlined chip with bold `primary` text on a track in the `background` color (`look.selection: quiet`, every built-in theme), or filled with `primary-press` when a theme sets `look.selection: strong`. Every item is as wide as its text in the chosen item's weight, so moving the choice does not shift the items |
 | Checkbox / radio | `.checkbox` `.radio` | Automatic on `DvCheckBox`/`DvRadio` (box/circle in a 34 left margin, height 40 or more) |
 | List | `.listbox` `.listbox-item` `.listbox-item-on` | Automatic on `DvListBox` and its rows (`row.md` tall). The chosen row has a soft tint (`look.selection: quiet`, every built-in theme), or is filled with `primary` when a theme sets `look.selection: strong` |
 | Expander | `.expander` `.expander-header` `.expander-body` | Automatic on `DvExpander`, its header row and its content |
@@ -201,7 +201,9 @@ Define your own classes by placing `<DvStyle>` anywhere in the screen markup.
 | disabled | `disabled="true"` | `disabled-style`, `.x:disabled` |
 
 - When several states overlap, only one is used, in the order disabled > press > hover.
-- Disabled elements (including those disabled through an ancestor) use no hover/press look: `disabled-style` if there is one, otherwise the default look. There is also no knob face brightening and no grid hover row.
+- **Built-in controls show hover and press one way.** Buttons of every variant (latching too), segment, list and tree items, tabs, expander headers, the check box and radio box, the toggle track, the slider and knob handle, grid rows and dropdown rows (hover) and keyboard keys (press): hover lays the text color of that face over it at `overlay.hover`, press lays black at `overlay.press`, so pressing always darkens and shows on a touch screen without hover. The border, the text and the shape stay as they are; a selected or switched-on look is the value, not a state, and the same layers go over it.
+- An element with its own `hover-style`/`press-style` (or `.x:hover`/`.x:press`) is drawn as written, without the layer.
+- Disabled elements (including those disabled through an ancestor) use no hover/press look: `disabled-style` if there is one, otherwise their normal look with the element and everything inside it dimmed to `opacity.disabled` once.
 - State styles apply to drawing only. Changing size, position or padding in them does not change the layout.
 - hover/press is visible only when that element is the interaction target ([click and bubbling rules](dvml-language.md#click)).
 
@@ -259,7 +261,7 @@ Token groups:
 | Background / surface | `background` `background-alt` `surface` `surface-raised` `surface-overlay` |
 | Border | `border` `border-strong` |
 | Text | `text` `text-muted` `text-subtle` |
-| Primary color | `primary` `primary-hover` `primary-press` `primary-fg` `focus` |
+| Primary color | `primary` (accent on surfaces: selected text, rings, lines, the radio dot) · `primary-press` (the fill under `primary-fg`: the primary button, a latching button that is on, a checked box, a strong-selected item, a done step, OK buttons in popups) · `primary-fg` (text and marks on that fill, at least 4.5:1) · `focus` · `primary-hover` (kept for your own styles; built-in controls show hover with the state layer) |
 | Tone (`neutral` `info` `success` `warning` `danger`) | `tone-{tone}` `tone-{tone}-fg` `tone-{tone}-soft` |
 | Equipment state (`run` `stop` `fault` `warn` `manual` `off`) | `state-{state}` `state-{state}-fg` `state-{state}-soft` |
 | Alarm | `alarm-critical` `alarm-critical-fg` `alarm-major` `alarm-major-fg` `alarm-minor` `alarm-minor-fg` `comm-alarm` `comm-alarm-fg` · `alarm-chip` `alarm-chip-fg` (the priority chip on `DvAlarmBanner`, the same for every priority) |
@@ -271,7 +273,7 @@ Token groups:
 | Line | `stroke.hairline` 1 · `stroke.outline` 1.5 · `stroke.emphasis` 2 · `stroke.focus` 3 · `focus.gap` 2 · `stroke.track` 0.08 — `stroke.focus`, `focus.gap` and `stroke.track` are for your own styles; built-in widgets do not read them |
 | Control height | `control.sm` 32 · `control.md` 40 · `control.lg` 48 · `row.md` 40 · `row.lg` 48 (`row.lg` for your own styles) |
 | Ratio | `ratio.unit` 0.6 — instrument unit text size = value size × this |
-| Translucency | `overlay.hover` 0.08 · `overlay.press` 0.12 · `opacity.disabled` 0.5 · `alpha.selected` 0.15 · `alpha.soft` 0.2 · `alpha.dim` 0.38 |
+| Translucency | `overlay.hover` 0.08 · `overlay.press` 0.12 (the hover and press layers of every built-in control, [state styles](#state-styles)) · `opacity.disabled` 0.5 (a disabled element) · `alpha.selected` 0.15 · `alpha.soft` 0.2 · `alpha.dim` 0.38 |
 | Color role | `selection` `selection-fg` `value-input` `value-read` `normal` (each points at another token, e.g. `token(primary)`) |
 | Style switch | `look.texture` `flat`/`rich` (gloss, gradients and shadows on instruments; `flat` also removes the shadow of `.card`, `.stat`, `.dialog` and the selected segment; the `DvKnob` face keeps its metal grain and shadow in every theme, as the cue that it turns) · `look.normal-color` `on`/`off` (`off` = the calm alarm banner is neutral instead of green, and tank liquid keeps its color in every zone while the value chip text takes the zone color) · `look.selection` `quiet`/`strong` (all four built-in themes are `quiet`) |
 | Texture depth | `texture.depth` 0–1 (built-in: 1, `Light` 0.85) — how deep the rich texture shades: metal and pipe shading on process diagrams, tank cylinder, knob grain and shadow, progress and ring gradients, lamp gloss, needle shadow, trend glow. 0 = rich drawing without shading |
@@ -285,7 +287,7 @@ Token groups:
 | Chart colors | `chart-1` … `chart-6` (trend channels without `color` and pie slices, cycled in order) |
 | Scrollbar | `scrollbar-thumb` `scrollbar-track` |
 | Dialog | `scrim` (the translucent layer covering the whole window just below the topmost dialog; [dialogs](dvml-dialogs.md#dialog-lifecycle)) |
-| Data grid | `grid-header` `grid-header-fg` `grid-row` `grid-row-alt` `grid-row-hover` `grid-row-selected` `grid-line` `grid-summary` `grid-summary-fg` `grid-filter` `grid-filter-fg` `grid-filter-active` |
+| Data grid | `grid-header` `grid-header-fg` `grid-row` `grid-row-alt` `grid-row-selected` `grid-line` `grid-summary` `grid-summary-fg` `grid-filter` `grid-filter-fg` `grid-filter-active` · `grid-row-hover` (kept for your own styles; the row under the pointer gets the state layer) |
 | Virtual keyboard | `kbd-bg` `kbd-key` `kbd-key-fg` `kbd-key-special` `kbd-key-special-fg` |
 
 Also defined, not for new screens: `bg` `bg2` `surface-alt` `muted` `border-warn` `success` `success-bg` `success-border` `warn-text` `warn-bg` `shadow`. Every built-in theme has them (values in the full table below).
@@ -320,9 +322,9 @@ Every color and shadow token, with its value in each built-in theme (from `DvThe
 | Text | `text-muted` | `#5f6f85` | `#94a3b8` | `#4f5761` | `#9a958c` |
 | Text | `text-subtle` | `#94a3b8` | `#64748b` | `#7d858f` | `#66625c` |
 | Primary color | `primary` | `#2563eb` | `#60a5fa` | `#4a6278` | `#bda67e` |
-| Primary color | `primary-hover` | `#1d4ed8` | `#7cb5fb` | `#3f5569` | `#c9b48f` |
-| Primary color | `primary-press` | `#1e40af` | `#3b82f6` | `#34475a` | `#a8916a` |
-| Primary color | `primary-fg` | `#ffffff` | `#0b1020` | `#ffffff` | `#17140f` |
+| Primary color | `primary-hover` | `#1d4ed8` | `#3b82f6` | `#3f5569` | `#c9b48f` |
+| Primary color | `primary-press` | `#1e40af` | `#2563eb` | `#34475a` | `#a8916a` |
+| Primary color | `primary-fg` | `#ffffff` | `#ffffff` | `#ffffff` | `#17140f` |
 | Primary color | `focus` | `#2563eb66` | `#60a5fa80` | `#4a627866` | `#bda67e80` |
 | Shadow (`dx dy blur color`) | `shadow.sm` | `0 1 3 #0000001a` | `0 2 6 #00000033` | `0 1 2 #00000014` | `0 2 6 #00000040` |
 | Shadow (`dx dy blur color`) | `shadow.md` | `0 6 18 #0000001f` | `0 8 24 #00000040` | `0 3 10 #00000017` | `0 8 24 #0000004d` |

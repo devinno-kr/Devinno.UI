@@ -183,28 +183,12 @@ public sealed class DvWidgetContext
     public float TokenNumber(string name) => ThemeResolver.Number(_theme, name);
 
     /// <summary>
-    /// <paramref name="fill"/> with the theme's state look applied, the same way built-in controls show it: pressed or hovered = the <c>text</c> color
-    /// laid over by <c>overlay.press</c> / <c>overlay.hover</c>; disabled = the alpha <c>opacity.disabled</c>; otherwise <paramref name="fill"/> unchanged.
+    /// <paramref name="fill"/> with the theme's state look applied, the same way built-in controls show it: hovered = the <c>text</c> color
+    /// laid over at <c>overlay.hover</c>; pressed = black laid over at <c>overlay.press</c> (pressing always darkens); otherwise <paramref name="fill"/> unchanged.
+    /// A disabled widget is drawn as it is and the whole element is dimmed to <c>opacity.disabled</c> by the painter, so this returns <paramref name="fill"/> unchanged.
     /// </summary>
     /// <param name="fill">The color the widget would paint without any state.</param>
-    public SKColor StateOverlay(SKColor fill)
-    {
-        if (_box.Disabled)
-            return fill.WithAlpha((byte)Math.Clamp(MathF.Round(fill.Alpha * ThemeResolver.Number(_theme, "opacity.disabled")), 0f, 255f));
-        var amount = _state is null ? 0f
-            : ReferenceEquals(_state.Press, _box) ? ThemeResolver.Number(_theme, "overlay.press")
-            : ReferenceEquals(_state.Hover, _box) ? ThemeResolver.Number(_theme, "overlay.hover")
-            : 0f;
-        if (amount <= 0f)
-            return fill;
-        amount = MathF.Min(amount, 1f); // 1 을 넘는 세기 — 글자색이 끝(바이트가 넘쳐 뒤집히지 않게)
-        var ink = Color("text");
-        return new SKColor(
-            (byte)(fill.Red + (ink.Red - fill.Red) * amount),
-            (byte)(fill.Green + (ink.Green - fill.Green) * amount),
-            (byte)(fill.Blue + (ink.Blue - fill.Blue) * amount),
-            fill.Alpha);
-    }
+    public SKColor StateOverlay(SKColor fill) => Painting.Painter.Layered(fill, Painting.Painter.StateLayerColor(_box, Color("text"), _state));
 
     /// <summary>Measures the width of a single line of text in px (same fonts as built-in text, including the Korean fallback).</summary>
     /// <param name="text">The text.</param>

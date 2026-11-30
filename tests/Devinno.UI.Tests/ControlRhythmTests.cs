@@ -163,11 +163,11 @@ public class SelectionLookTests
     }
 
     [Fact]
-    public void Strong_selection_fills_with_primary()
+    public void Strong_selection_fills_with_primary_press()
     {
         // 내장 테마는 모두 quiet — strong 은 테마 값으로 고른다
         var strong = Devinno.UI.Styling.DvTheme.Dark.With(new Dictionary<string, string> { ["look.selection"] = "strong" });
-        Assert.Equal(Devinno.UI.Styling.ThemeResolver.Color(strong, "primary"), SelectedSegmentBg(strong));
+        Assert.Equal(Devinno.UI.Styling.ThemeResolver.Color(strong, "primary-press"), SelectedSegmentBg(strong));
     }
 
     [Fact]
@@ -260,14 +260,15 @@ public class ToggleStateLookTests
     }
 
     [Fact]
-    public void Checkbox_border_keeps_its_width_on_hover()
+    public void Checkbox_hover_tints_the_box_and_keeps_the_border()
     {
+        // 상태 기준 — 올라감은 상자 면에 덮개, 테두리(색·두께)는 그대로
         const string m = "<DvScreen style=\"background:#000000\"><DvCheckBox text=\"x\" id=\"c\"/></DvScreen>";
         var (idle, box) = Render(m, "DvCheckBox", false);
         var (hot, _) = Render(m, "DvCheckBox", true);
-        var check = new SkiaSharp.SKRect(box.Rect.Left, box.Rect.MidY - 12, box.Rect.Left + 24, box.Rect.MidY + 12);
-        var surface = Devinno.UI.Styling.ThemeResolver.Color(Devinno.UI.Styling.DvTheme.Dark, "surface");
-        Assert.InRange(Inked(hot, check, surface), Inked(idle, check, surface) - 2, Inked(idle, check, surface) + 2);
+        var (x, y) = ((int)box.Rect.Left, (int)box.Rect.MidY);
+        Assert.Equal(idle.GetPixel(x, y), hot.GetPixel(x, y));           // 테두리
+        Assert.NotEqual(idle.GetPixel(x + 12, y), hot.GetPixel(x + 12, y)); // 상자 안
     }
 
     [Fact]

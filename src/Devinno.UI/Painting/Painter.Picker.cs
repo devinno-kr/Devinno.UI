@@ -111,7 +111,7 @@ public sealed partial class Painter
                 SKColor ink;
                 if (d == st.Selected)
                 {
-                    using var fp = new SKPaint { IsAntialias = true, Color = primary };
+                    using var fp = new SKPaint { IsAntialias = true, Color = PopupChrome.Tok(theme, "primary-press") };
                     canvas.DrawCircle(center, 16f, fp);
                     ink = primaryFg;
                 }
@@ -174,7 +174,7 @@ public sealed partial class Painter
         using (var cp = new SKPaint { IsAntialias = true, Style = SKPaintStyle.Stroke, StrokeWidth = Roles.Stroke("hairline"), Color = strong })
             canvas.DrawRoundRect(cancel, 6, 6, cp);
         CenterText(canvas, DvStrings.Builtin(strings, "dv.picker.cancel"), cancel, fontSize, false, text);
-        using (var op = new SKPaint { IsAntialias = true, Color = primary })
+        using (var op = new SKPaint { IsAntialias = true, Color = PopupChrome.Tok(theme, "primary-press") })
             canvas.DrawRoundRect(ok, 6, 6, op);
         CenterText(canvas, DvStrings.Builtin(strings, "dv.picker.ok"), ok, fontSize, true, primaryFg);
     }

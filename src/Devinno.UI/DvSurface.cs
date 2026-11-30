@@ -1450,8 +1450,8 @@ public sealed partial class DvSurface
     }
 
     // hover·press 때 그림이 바뀌는 상자인지 — 비활성은 상태 스타일·노브 밝기를 그리지 않는다(Painter.Effective 와 같아야 함)
-    private static bool HoverVisible(LayoutBox? b) => b is { Disabled: false } && (b.StyleHover is not null || b.Node.Tag == "DvKnob");
-    private static bool PressVisible(LayoutBox? b) => b is { Disabled: false } && (b.StylePress is not null || b.Node.Tag == "DvKnob");
+    private static bool HoverVisible(LayoutBox? b) => b is { Disabled: false } && (b.StyleHover is not null || Painter.IsStateControl(b) || b.Node.Tag is "DvKnob" or "DvCheckBox" or "DvRadio" or "DvToggle" or "DvSlider");
+    private static bool PressVisible(LayoutBox? b) => b is { Disabled: false } && (b.StylePress is not null || Painter.IsStateControl(b) || b.Node.Tag is "DvKnob" or "DvCheckBox" or "DvRadio" or "DvToggle" or "DvSlider");
 
     /// <summary>
     /// Forwards a pointer press (left mouse button down or touch start).

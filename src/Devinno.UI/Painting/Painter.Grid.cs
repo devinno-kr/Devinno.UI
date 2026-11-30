@@ -26,7 +26,7 @@ public sealed partial class Painter
         var cHeaderFg = gc.HeaderText?.ToSK() ?? ThemeColor("grid-header-fg");
         var cRow = gc.Row?.ToSK() ?? ThemeColor("grid-row");
         var cAlt = gc.RowAlt?.ToSK() ?? ThemeColor("grid-row-alt");
-        var cHover = gc.Hover?.ToSK() ?? ThemeColor("grid-row-hover");
+        var cHover = gc.Hover?.ToSK(); // hover-color 를 적었으면 그 색, 아니면 행 색에 상태 덮개(글자색, overlay.hover)
         var cSel = gc.Selected?.ToSK() ?? ThemeColor("grid-row-selected");
         var cLine = gc.Line?.ToSK() ?? ThemeColor("grid-line");
         var cText = gc.Text?.ToSK() ?? ThemeColor("text");
@@ -67,10 +67,11 @@ public sealed partial class Painter
             var top = RowTop(i);
             var rs = g.RowClass is not null && item is not null ? g.StyleOf(HandlerErrors.Text(g.RowClass.Get(item), g.RowClass.Path, "DvDataGrid")) : null;
             g.FrameRowStyles[i - first] = rs;
+            var baseRow = rs?.Background?.ToSK() ?? (i % 2 == 0 ? cRow : cAlt);
             fill.Color = item is not null && g.IsSelected(item) ? cSel
-                : rs?.Background?.ToSK()
-                  ?? (hoverOn && i == g.HoverRow ? cHover
-                      : i % 2 == 0 ? cRow : cAlt);
+                : hoverOn && i == g.HoverRow
+                    ? rs?.Background is null && cHover is { } userHover ? userHover : Layered(baseRow, cText.WithAlpha(Roles.Alpha("overlay.hover")))
+                    : baseRow;
             canvas.DrawRect(new SKRect(rect.Left, top, rect.Right, top + rh), fill);
             canvas.DrawLine(rect.Left, top + rh - 0.5f, rect.Right, top + rh - 0.5f, line);
         }
@@ -326,7 +327,7 @@ public sealed partial class Painter
 
         if (on)
         {
-            fill.Color = ThemeColor("primary").WithAlpha(a);
+            fill.Color = ThemeColor("primary-press").WithAlpha(a);
             canvas.DrawRoundRect(box, radius, radius, fill);
             using var ip = new SKPaint { IsAntialias = true, Color = ThemeColor("primary-fg").WithAlpha(a) };
             if (IconFont.TryResolve("fa-check", out var glyph))
@@ -410,7 +411,7 @@ public sealed partial class Painter
                 fg = ThemeColor("text-muted");
                 break;
             default:
-                bg = ThemeColor("primary");
+                bg = ThemeColor("primary-press");
                 fg = ThemeColor("primary-fg");
                 break;
         }

@@ -9,12 +9,12 @@ namespace Devinno.UI.Painting;
 public sealed partial class Painter
 {
 
-    // show-stepper — 양 끝 −/+ 와 안쪽 구분선. 비활성·읽기 전용이면 흐린 글자색.
+    // show-stepper — 양 끝 −/+ 와 안쪽 구분선. 읽기 전용이면 흐린 글자색(비활성은 상자 전체를 흐리게 — PaintAt).
     private void PaintStepper(SKCanvas canvas, LayoutBox box, ComputedStyle st)
     {
         var rect = box.Rect;
         var w = InputDisplay.StepperWidth;
-        var dim = box.Disabled || box.ReadOnly;
+        var dim = box.ReadOnly;
         using var tp = new SKPaint
         {
             IsAntialias = true, StrokeWidth = Roles.Stroke("emphasis"), StrokeCap = SKStrokeCap.Round,

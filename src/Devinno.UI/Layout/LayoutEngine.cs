@@ -559,6 +559,14 @@ public sealed partial class LayoutEngine
     private string? ResolveStyle(string? style, object? vm)
         => ThemeResolver.ResolveVars(BindingResolver.ResolveInline(vm, style), _theme);
 
+    // 자기 disabled 속성이 참인지(경고 없이) — 읽기 전용 점선 클래스를 비활성 입력 상자에 붙이지 않으려고
+    private static bool OwnDisabled(AttrReader r) => r.Has("disabled") && r.Value("disabled") switch
+    {
+        bool v => v,
+        string t => bool.TryParse(t.Trim(), out var v) && v,
+        _ => false,
+    };
+
     private IEnumerable<string> Classes(AttrReader r, string? valueOverride)
     {
         var node = r.Node;
@@ -613,8 +621,8 @@ public sealed partial class LayoutEngine
         if (node.Tag is "DvInput" or "DvSelect" or "DvDateTimeInput" or "DvColorInput")
         {
             yield return "input";
-            if (InputReadOnly(r, valueOverride))
-                yield return "input-readonly";
+            if (InputReadOnly(r, valueOverride) && !OwnDisabled(r))
+                yield return "input-readonly"; // 비활성이면 점선 없이 흐리게만(값 위젯의 읽기 전용 테두리와 같음)
         }
 
         // 3단계 R5 — 입력 상자처럼 생긴 값 위젯도 같은 읽기 전용 모양(투명 바탕 + 점선). DvListBox·DvTreeView 는 컴포넌트 양방향 파라미터를 쓰지 않는다

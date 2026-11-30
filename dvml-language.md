@@ -95,7 +95,7 @@ Below is `MainPage.dvml`.
 | `width` `height` | Same as style `width`/`height`, lower priority ([priority](dvml-style.md#priority)) | Yes |
 | `grid-row` `grid-col` `row-span` `col-span` | Cell in a grid parent, from 1 ([grid placement](dvml-layout.md#grid-placement)); ignored elsewhere | Yes |
 | `visible` | False ([true/false values](#value-bool): `false`, `0`, empty or a null binding) = the element is not created at all. Any other text (`abc`) shows it, with a Trace warning | Yes |
-| `disabled` | True (`true`, a non-zero number) blocks clicks and commits (the press does not leak to an outer `onclick` either), no hover/press look, `disabled-style` applied. **Inherited downward**: if an ancestor is disabled, the child is disabled even if its own value is `false` ([disabled](#disabled)) | Yes |
+| `disabled` | True (`true`, a non-zero number) blocks clicks and commits (the press does not leak to an outer `onclick` either), no hover/press look, `disabled-style` applied (without one, the normal look dimmed to `opacity.disabled`). **Inherited downward**: if an ancestor is disabled, the child is disabled even if its own value is `false` ([disabled](#disabled)) | Yes |
 | `onclick` | VM method name called on click ([click](#click)) | No (name as is) |
 | `hold` | Long press in ms: it must be held this long for `onclick` to fire (prevents accidental operation, [hold](#hold)) | Yes |
 | `onbeforecommit` | VM method that approves a value ahead of the write; used by value widgets only (built-in `DvSwitch` passes it to its toggle) ([onbeforecommit](#onbeforecommit)) | No (name as is) |
@@ -294,7 +294,7 @@ Most attributes are bound. The following are **not bound and are used literally*
 - Write only the method name — there is no call form (`onclick="Method(item)"` never runs); arguments such as the `DvRepeat` item are passed automatically.
 - A name that is not a public instance method of the VM is build error [DVML018](dvml-diagnostics.md#dvml018) (same for `onbeforecommit`, `onack`, `onrowclick`).
 - Inside a `DvRepeat` item, `Method(ItemType item)` is called if it exists, otherwise `Method()` ([DvRepeat](dvml-components.md#dvrepeat)).
-- **Bubbling:** starting from the deepest element at the pressed point and moving up, the first interactive element encountered receives the click. Interactive element = has `onclick`, or has a hover/press style (including via class), or is an input, toggle, knob, grid, or ACK-capable alarm widget. If that element has no `onclick`, nothing happens (it does not bubble further).
+- **Bubbling:** starting from the deepest element at the pressed point and moving up, the first interactive element encountered receives the click. Interactive element = has `onclick`, or has a hover/press style (including via class), or is a button, a built-in item (segment, list, tree, tab, expander header), an input, toggle, knob, grid, or ACK-capable alarm widget. If that element has no `onclick`, nothing happens (it does not bubble further).
 - If you press inside a scroll box (including a grid) and drag 8 or more, it is treated as a scroll, not a click ([scroll](dvml-layout.md#scroll)).
 - A click happens when the pressed element and the released element are the same.
 - Invisible regions are not clicked or hovered: parts clipped outside a parent with `overflow:hidden`, children pushed outside the viewport of a scroll box (including grids), elements with false `visible`, and elements covered by an open popup or the virtual keyboard.
@@ -316,6 +316,7 @@ Most attributes are bound. The following are **not bound and are used literally*
 
 - An element with `disabled="true"` and everything inside it is not clicked, edited or committed (lock a whole area with `<DvStack disabled="{Locked}">`).
 - Knob rotation, input editing, select/date/color popups, grid rows/edit cells/header sorting, alarm ACK and `DvRepeat` item `onclick` are all blocked. Scrolling (wheel / drag) keeps working.
+- It keeps its normal look, dimmed once to `opacity.disabled` together with everything inside it (`disabled-style` replaces that look).
 - A press on a disabled area is swallowed there. Bubbling stops at the disabled element, so the `onclick` of an enabled ancestor is not called either (same as a disabled button in HTML).
 - Bind it to a `bool` property (`disabled="{Locked}"`), not to text.
 

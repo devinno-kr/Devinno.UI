@@ -192,10 +192,10 @@ public class CheckRadioTests
         using var bmp = new SKBitmap((int)W, (int)H);
         using var c = new SKCanvas(bmp);
         s.RenderTo(c, W, H);
-        // 켜진 체크 상자 가운데는 primary 색
+        // 켜진 체크 상자 가운데는 primary-press 색(흰 체크 표시를 올리는 채움)
         var b = All(s, "DvCheckBox")[0];
         var px = bmp.GetPixel((int)(b.Rect.Left + 3), (int)b.Rect.MidY);
-        Assert.True(DvColor.TryParse(DvTheme.Light.Tokens["primary"], out var primary));
-        Assert.Equal(primary.ToSK(), px);
+        Assert.True(DvColor.TryParse(DvTheme.Light.Tokens["primary-press"], out var fill));
+        Assert.Equal(fill.ToSK(), px);
     }
 }

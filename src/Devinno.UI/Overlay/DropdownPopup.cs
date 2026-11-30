@@ -154,9 +154,14 @@ internal sealed class DropdownPopup : IPopup
                 continue;
 
             var selected = i == Slot.SelectedIndex;
-            if (selected || i == Hover)
+            if (selected) // 값(선택) = 강조색 옅은 면
             {
-                using var hp = new SKPaint { IsAntialias = true, Color = primary.WithAlpha(selected ? Roles.Alpha("alpha.selected") : Roles.Alpha("overlay.hover")) };
+                using var sp = new SKPaint { IsAntialias = true, Color = primary.WithAlpha(Roles.Alpha("alpha.selected")) };
+                canvas.DrawRoundRect(SKRect.Inflate(row, -Pad, -1), 6, 6, sp);
+            }
+            if (i == Hover) // 상태 덮개 — 올라감 = 글자색(상호작용 상태 기준)
+            {
+                using var hp = new SKPaint { IsAntialias = true, Color = text.WithAlpha(Roles.Alpha("overlay.hover")) };
                 canvas.DrawRoundRect(SKRect.Inflate(row, -Pad, -1), 6, 6, hp);
             }
 

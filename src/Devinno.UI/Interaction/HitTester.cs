@@ -147,7 +147,7 @@ public static class HitTester
     }
 
     private static bool IsInteractive(LayoutBox b)
-        => !string.IsNullOrEmpty(b.OnClick) || b.HasCodeClick || b.Node.Tag is "DvToggle" or "DvCheckBox" or "DvRadio" or "DvKnob" or "DvSlider" or "DvInput" or "DvSelect" or "DvDateTimeInput" or "DvColorInput" || b.Grid is not null ||
+        => !string.IsNullOrEmpty(b.OnClick) || b.HasCodeClick || Painting.Painter.IsStateControl(b) || b.Node.Tag is "DvToggle" or "DvCheckBox" or "DvRadio" or "DvKnob" or "DvSlider" or "DvInput" or "DvSelect" or "DvDateTimeInput" or "DvColorInput" || b.Grid is not null ||
            (!string.IsNullOrEmpty(b.OnAck) && b.AlarmShowAck && AlarmInteraction.IsAlarmWidget(b)) ||
            b.StyleHover is not null || b.StylePress is not null;
 }

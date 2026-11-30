@@ -212,19 +212,4 @@ public sealed partial class Painter
     internal static SKColor Fade(SKColor c, float depth) => c.WithAlpha((byte)MathF.Round(c.Alpha * Math.Clamp(depth, 0f, 1f)));
 
     internal static bool UnitJoinsValue(string unit) => unit.Length > 0 && unit[0] is '%' or '‰' or '°';
-
-    // 비활성 = 컨트롤 전체를 opacity.disabled 로 한 번에 흐리게(CSS opacity) — 손잡이·막대처럼 겹친 부분이 서로 비치지 않는다.
-    // 돌려받은 저장 번호로 RestoreToCount. 활성이면 아무것도 하지 않음.
-    private static int BeginDisabled(SKCanvas canvas, LayoutBox box)
-    {
-        var save = canvas.SaveCount;
-        if (box.Disabled)
-        {
-            using var layer = new SKPaint { Color = SKColors.White.WithAlpha(Roles.Alpha("opacity.disabled")) };
-            var r = box.Rect;
-            r.Inflate(16f, 16f); // 슬라이더 둘레 원·그림자까지 — 화면 전체 크기 레이어를 만들지 않는다
-            canvas.SaveLayer(r, layer);
-        }
-        return save;
-    }
 }

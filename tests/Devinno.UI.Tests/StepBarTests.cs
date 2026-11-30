@@ -53,10 +53,11 @@ public class StepBarTests
         using var c = new SKCanvas(bmp);
         s.RenderTo(c, W, H);
         Assert.True(DvColor.TryParse(DvTheme.Light.Tokens["primary"], out var primary));
+        Assert.True(DvColor.TryParse(DvTheme.Light.Tokens["primary-press"], out var fill));
         var cell = bar.Rect.Width / 4;
         var cy = (int)(bar.Rect.Top + 16);
         SKColor At(int i, float dx) => bmp.GetPixel((int)(bar.Rect.Left + cell * (i + 0.5f) + dx), cy);
-        Assert.Equal(primary.ToSK(), At(0, 9));   // 끝난 단계 — 채움(✓ 옆)
+        Assert.Equal(fill.ToSK(), At(0, 9));   // 끝난 단계 — primary-press 채움(✓ 옆)
         Assert.Equal(primary.ToSK(), At(1, 12.5f)); // 진행 중 — 테두리
         Assert.NotEqual(primary.ToSK(), At(1, 6)); // 진행 중 안쪽은 채우지 않음
         Assert.NotEqual(primary.ToSK(), At(3, 12.5f)); // 대기

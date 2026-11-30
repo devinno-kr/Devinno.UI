@@ -260,9 +260,9 @@ public class PointerGuardTests
             ? $"<DvScreen style=\"padding:0\"><DvStack disabled=\"true\" style=\"padding:0\">{btn}</DvStack></DvScreen>"
             : $"<DvScreen style=\"padding:0\">{btn}</DvScreen>";
         var s = Surface(markup, new Vm());
-        var expected = withDisabledStyle ? new SKColor(0x80, 0x80, 0x80) : new SKColor(0, 0, 0xff);
-
-        Render(s).Dispose();
+        SKColor expected;
+        using (var idle = Render(s))
+            expected = idle.GetPixel(50, 50); // 비활성 모습(disabled-style 이 없으면 평소 모양을 opacity.disabled 로 흐리게)
         s.PointerMove(new SKPoint(50, 50));
         using (var hover = Render(s))
             Assert.Equal(expected, hover.GetPixel(50, 50));

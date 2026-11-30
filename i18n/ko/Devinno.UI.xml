@@ -5805,11 +5805,12 @@ registry.RegisterWidget&lt;BatteryGauge&gt;("BatteryGauge");
             테마 역할 토큰의 숫자 값 — 내장 위젯이 쓰는 것과 같은 이름(<c>stroke.hairline</c>, <c>stroke.outline</c>, <c>weight.bold</c>, <c>font.meta</c>, <c>alpha.soft</c> …).
             토큰이 없거나 숫자가 아니면 경고와 함께 0.
             </summary>
-            <param name="name">토큰 이름.</param></member><member name="M:Devinno.UI.Widgets.DvWidgetContext.StateOverlay(SkiaSharp.SKColor)" en-hash="b1e004edc0156e41"><summary>
-            <paramref name="fill" /> 에 테마의 상태 모양을 내장 컨트롤과 같은 방식으로 입힌 색: 눌림·올라감 = <c>text</c> 색을
-            <c>overlay.press</c> / <c>overlay.hover</c> 만큼 얹음, 비활성 = 투명도 <c>opacity.disabled</c>, 그 밖에는 <paramref name="fill" /> 그대로.
-            </summary>
-            <param name="fill">상태가 없을 때 위젯이 칠할 색.</param></member><member name="M:Devinno.UI.Widgets.DvWidgetContext.MeasureText(System.String,System.Single,System.Int32)" en-hash="563d321ed3f7ba0e"><summary>한 줄 글자의 폭(px)을 잽니다(내장 글자와 같은 글꼴, 한글 대체 글꼴 포함).</summary>
+            <param name="name">토큰 이름.</param></member><member name="M:Devinno.UI.Widgets.DvWidgetContext.StateOverlay(SkiaSharp.SKColor)" en-hash="1e04100e2ba275b6"><summary>
+<paramref name="fill" /> 에 테마의 상태 모양을 내장 컨트롤과 같은 방식으로 입힌 색: 올라감 = <c>text</c> 색을 <c>overlay.hover</c> 만큼 얹음,
+눌림 = 검정을 <c>overlay.press</c> 만큼 얹음(누르면 늘 어두워짐), 그 밖에는 <paramref name="fill" /> 그대로.
+비활성 위젯은 그대로 그리고 그리는 코드가 요소 전체를 <c>opacity.disabled</c> 로 흐리게 하므로, 이때도 <paramref name="fill" /> 그대로를 돌려줍니다.
+</summary>
+<param name="fill">상태가 없을 때 위젯이 칠할 색.</param></member><member name="M:Devinno.UI.Widgets.DvWidgetContext.MeasureText(System.String,System.Single,System.Int32)" en-hash="563d321ed3f7ba0e"><summary>한 줄 글자의 폭(px)을 잽니다(내장 글자와 같은 글꼴, 한글 대체 글꼴 포함).</summary>
             <param name="text">글자.</param>
             <param name="size">글자 크기(px).</param>
             <param name="weight">글꼴 굵기 100–900(400 = 보통, 700 = 굵게). 그 굵기의 실제 글꼴 면으로 그립니다.</param></member><member name="M:Devinno.UI.Widgets.DvWidgetContext.DrawText(SkiaSharp.SKCanvas,System.String,System.Single,System.Single,System.Single,SkiaSharp.SKColor,SkiaSharp.SKTextAlign,System.Int32)" en-hash="94e2331edd8fa02c"><summary>기준선을 <paramref name="y" /> 에 두고 한 줄 글자를 그립니다(내장 글자와 같은 글꼴, 한글 대체 글꼴 포함).</summary>

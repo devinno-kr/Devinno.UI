@@ -56,11 +56,8 @@ public sealed partial class Painter
         var valueAngle = startAngle + t * sweep;
         if (faceR > 4f * km.Scale)
         {
-            // 상호작용 피드백: hover 6%, 드래그(press) 10% 밝게 — 비활성이면 없음
-            if (!box.Disabled && state is not null && ReferenceEquals(state.Press, box))
-                face = Mix(face, SKColors.White, 0.10f);
-            else if (!box.Disabled && state is not null && ReferenceEquals(state.Hover, box))
-                face = Mix(face, SKColors.White, 0.06f);
+            // 상태 덮개 — 올라감 = 글자색, 누름·드래그 = 검정(상호작용 상태 기준)
+            face = Layered(face, StateLayerColor(box, ThemeColor("knob-indicator"), state));
 
             // 노브는 직접 돌리는 컨트롤이라 떠 보이는 면(그림자·결)이 "돌릴 수 있음" 단서 — 질감 스위치(look.texture)와 무관하게 늘 그린다.
             // 평면 테마에서 그림자를 그리는 유일한 예외(사용자 결정 2026-11-16)

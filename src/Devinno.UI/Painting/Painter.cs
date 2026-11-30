@@ -83,6 +83,8 @@ public sealed partial class Painter
     /// <summary>CSS <c>transition</c> state (held by the surface between frames). If null, the chosen style is used as is, without transitions.</summary>
     internal MotionStore? MotionState { get; set; }
 
+    private int _dimmedDepth; // 비활성으로 흐린 층 안이면 1 이상
+
     // key = 트리 경로 열쇠(부모 열쇠·자식 번호) — 전환 상태를 프레임 사이에 같은 상자로 잇는다
     private void PaintAt(SKCanvas canvas, LayoutBox box, object? vm, InteractionState? state, long timestampMs, long key)
     {
@@ -91,6 +93,11 @@ public sealed partial class Painter
         if (MotionState is { } motion && MotionStore.Wants(box))
             st = motion.Apply(key, box, st, timestampMs);
         var opacity = Math.Clamp(st.Opacity, 0f, 1f);
+        // 비활성 = 평소 모양 그대로 상자와 자식 전체를 opacity.disabled 로 한 번 흐리게(disabled-style 을 적은 요소는 적힌 대로).
+        // 비활성 조상 안의 자식은 이미 흐린 층 안이라 다시 흐리지 않는다
+        var dimmed = box.Disabled && box.StyleDisabled is null && _dimmedDepth == 0;
+        if (dimmed)
+            opacity *= Math.Clamp(Roles.Number("opacity.disabled"), 0f, 1f);
         if (opacity <= 0f)
             return; // 다 투명 — 자리는 그대로(배치에는 영향 없음)
 
@@ -117,12 +124,16 @@ public sealed partial class Painter
         // 요소의 (상속된) font-family 를 위젯 내부 문구에도 적용
         var prevFamily = TextFont.AmbientFamily;
         TextFont.AmbientFamily = box.Style.FontFamily ?? prevFamily;
+        if (dimmed)
+            _dimmedDepth++;
         try
         {
             PaintBox(canvas, box, st, vm, state, timestampMs, key);
         }
         finally
         {
+            if (dimmed)
+                _dimmedDepth--;
             TextFont.AmbientFamily = prevFamily;
             if (saved >= 0)
                 canvas.RestoreToCount(saved);
@@ -162,6 +173,11 @@ public sealed partial class Painter
         {
             using var p = new SKPaint { IsAntialias = true, Color = bg.ToSK() };
             canvas.DrawRoundRect(rect, r, r, p);
+        }
+        if (!shape && StateLayer(box, st, state) is { } layer) // 상태 덮개 — 배경 위, 테두리·글자 아래
+        {
+            using var lp = new SKPaint { IsAntialias = true, Color = layer };
+            canvas.DrawRoundRect(rect, r, r, lp);
         }
 
         // 배경 그림 — 단색·그라디언트 위, 테두리 아래. padding 영역까지, 상자 모양(border-radius)으로 자른다(natural 은 자르지 않음 — 판 밖 글로우·그림자)
@@ -234,15 +250,15 @@ public sealed partial class Painter
         {
             var tr = WidgetMetrics.ShapeRect(box); // 늘어난 상자에서도 자기 크기로 가운데
             var radius = tr.Height / 2f;
-            // 비활성 = 전체를 한 번에 흐리게(체크박스·슬라이더와 같음), 읽기 전용 = 점선 테두리(PaintReadOnlyEdge — 모든 값 위젯 같은 모양)
-            var save = BeginDisabled(canvas, box);
+            // 비활성 = 상자 전체를 한 번에 흐리게(PaintAt), 읽기 전용 = 점선 테두리(PaintReadOnlyEdge — 모든 값 위젯 같은 모양)
             const byte a = 0xff;
             var trackOn = ThemeColor("--toggle-on").WithAlpha(a);
             var trackOff = ThemeColor("--toggle-off").WithAlpha(a);
             using (var trackPaint = new SKPaint
                    {
                        IsAntialias = true,
-                       Color = box.ToggleOn ? trackOn : trackOff
+                       // 상태 덮개 = 트랙, 덮개 색 = 트랙 위 손잡이 색(켜짐) 또는 글자색(꺼짐)
+                       Color = Layered(box.ToggleOn ? trackOn : trackOff, StateLayerColor(box, box.ToggleOn ? ThemeColor("--toggle-knob") : st.Color.ToSK(), state))
                    })
             {
                 canvas.DrawRoundRect(tr, radius, radius, trackPaint);
@@ -262,7 +278,6 @@ public sealed partial class Painter
                 knobDiameter / 2,
                 knobDiameter / 2,
                 knobPaint);
-            canvas.RestoreToCount(save);
         }
 
         if (box.Node.Tag == "DvLamp")
@@ -371,13 +386,13 @@ public sealed partial class Painter
             PaintStepBar(canvas, box);
 
         if (box.Node.Tag == "DvSlider")
-            PaintSlider(canvas, box, state);
+            PaintSlider(canvas, box, st, state);
 
         if (box.Node.Tag == "DvKnob")
             PaintKnob(canvas, box, state);
 
         if (box.Node.Tag is "DvCheckBox" or "DvRadio")
-            PaintCheck(canvas, box, state);
+            PaintCheck(canvas, box, st, state);
 
         if (box.Node.Tag == "DvInput")
             PaintInput(canvas, box, st);
@@ -953,6 +968,36 @@ public sealed partial class Painter
     private static float PartSize(LayoutBox box, string part, float size) => box.Part(part)?.FontSize ?? size;
     private static int PartWeight(LayoutBox box, string part, int weight) => box.Part(part)?.FontWeight ?? weight;
     private static SKColor PartColor(LayoutBox box, string part, SKColor color) => box.Part(part)?.Color ?? color;
+
+    // 상호작용 상태 기준(docs/superpowers/specs/2026-11-30-interaction-state-standard.md) — hover = 글자색 덮개(overlay.hover),
+    // 누름 = 검정 덮개(overlay.press). 누르는 면 위에 한 장만 칠하고 테두리·글자·모양은 그대로. 비활성 상자에는 없다.
+    // 스타일로 그리는 내장 컨트롤 — 버튼과 라이브러리가 만드는 항목(세그먼트·목록·트리·탭·접는 패널 머리)
+    internal static bool IsStateControl(LayoutBox b) => b.Node.Tag is "DvButton" or "DvSegmentItem" or "DvListItem" or "DvTreeItem" or "DvTabItem" or "DvExpanderHeader";
+
+    internal static SKColor? StateLayerColor(LayoutBox box, SKColor ink, InteractionState? state)
+    {
+        if (box.Disabled || state is null)
+            return null;
+        if (ReferenceEquals(state.Press, box))
+            return SKColors.Black.WithAlpha(Roles.Alpha("overlay.press"));
+        if (ReferenceEquals(state.Hover, box))
+            return ink.WithAlpha((byte)MathF.Round(ink.Alpha / 255f * Roles.Alpha("overlay.hover")));
+        return null;
+    }
+
+    // 사용자가 hover·press 스타일을 적은 요소는 적힌 대로 그리고 덮개를 얹지 않는다
+    private static SKColor? StateLayer(LayoutBox box, ComputedStyle st, InteractionState? state)
+        => IsStateControl(box) && box.StyleHover is null && box.StylePress is null ? StateLayerColor(box, st.Color.ToSK(), state) : null;
+
+    // 면 색에 덮개 한 장을 섞은 색 — 그리는 코드가 면 색을 직접 정하는 곳(체크·토글·슬라이더·노브·키보드·그리드·드롭다운)
+    internal static SKColor Layered(SKColor fill, SKColor? layer)
+    {
+        if (layer is not { } l || l.Alpha == 0)
+            return fill;
+        var t = l.Alpha / 255f;
+        return new SKColor((byte)MathF.Round(fill.Red + (l.Red - fill.Red) * t), (byte)MathF.Round(fill.Green + (l.Green - fill.Green) * t),
+            (byte)MathF.Round(fill.Blue + (l.Blue - fill.Blue) * t), fill.Alpha);
+    }
 
     private static ComputedStyle Effective(LayoutBox box, InteractionState? state)
     {

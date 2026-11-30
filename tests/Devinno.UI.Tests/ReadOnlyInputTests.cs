@@ -66,8 +66,9 @@ public class ReadOnlyInputTests
     [Fact]
     public void Disabled_wins_over_read_only_look()
     {
+        // 비활성이면 읽기 전용 점선 없이 평소 모양을 흐리게만(값 위젯의 읽기 전용 테두리와 같음)
         var b = Input("value=\"{Bind Data.Name}\" readonly=\"true\" disabled=\"true\"", new Vm());
-        Assert.False(b.StyleDisabled!.BorderStyle == Devinno.UI.Styling.BorderLine.Dashed);
+        Assert.NotEqual(Devinno.UI.Styling.BorderLine.Dashed, b.Style.BorderStyle);
     }
 
     [Fact]

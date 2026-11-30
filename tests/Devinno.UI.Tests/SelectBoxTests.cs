@@ -30,9 +30,12 @@ public class SelectBoxTests
 
     private static List<LayoutBox> All(DvApp app) => Flatten(TopSurface(app).Root!).ToList();
 
-    private static LayoutBox Button(DvApp app, string text) => All(app).Single(b => b.Node.Tag == "DvButton" && b.ResolvedText == text);
+    // 목록 행 = class 가 {Item.Class} 인 버튼(상태 덮개를 받는 내장 컨트롤), 그 밖의 버튼 = 취소·확인
+    private static bool IsRow(LayoutBox b) => b.Node.Tag == "DvButton" && b.Node.Attributes.TryGetValue("class", out var c) && c == "{Item.Class}";
 
-    private static LayoutBox Row(DvApp app, string text) => All(app).Single(b => b.Node.Tag == "DvLabel" && b.ResolvedText == text);
+    private static LayoutBox Button(DvApp app, string text) => All(app).Single(b => b.Node.Tag == "DvButton" && !IsRow(b) && b.ResolvedText == text);
+
+    private static LayoutBox Row(DvApp app, string text) => All(app).Single(b => IsRow(b) && b.ResolvedText == text);
 
     private static Task<T> Done<T>(Task<T> t) => t.WaitAsync(TimeSpan.FromSeconds(5));
 
@@ -68,7 +71,7 @@ public class SelectBoxTests
         var t = app.SelectBox("종류", ["A", "B", "C"], selected: 2);
         root.Layout(W, H);
 
-        Assert.Equal(["취소", "확인"], All(app).Where(b => b.Node.Tag == "DvButton").Select(b => b.ResolvedText!).ToArray());
+        Assert.Equal(["취소", "확인"], All(app).Where(b => b.Node.Tag == "DvButton" && !IsRow(b)).Select(b => b.ResolvedText!).ToArray());
         Click(app, root, Button(app, "확인"));
 
         Assert.Equal(2, await Done(t));
@@ -199,7 +202,7 @@ public class SelectBoxTests
         var t = app.SelectBox("종류", ["A", "A"]);
         root.Layout(W, H);
 
-        Click(app, root, All(app).Where(b => b.Node.Tag == "DvLabel" && b.ResolvedText == "A").ElementAt(1));
+        Click(app, root, All(app).Where(b => IsRow(b) && b.ResolvedText == "A").ElementAt(1));
         Click(app, root, Button(app, "확인"));
 
         Assert.Equal(1, await Done(t));
