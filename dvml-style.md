@@ -317,12 +317,12 @@ Every color and shadow token, with its value in each built-in theme (from `DvThe
 | Border | `border` | `#cbd5e1` | `#334155` | `#b8bdc4` | `#33363a` |
 | Border | `border-strong` | `#94a3b8` | `#475569` | `#8e959e` | `#46494e` |
 | Text | `text` | `#0f172a` | `#f8fafc` | `#1e2329` | `#e8e4dc` |
-| Text | `text-muted` | `#64748b` | `#94a3b8` | `#4f5761` | `#9a958c` |
+| Text | `text-muted` | `#5f6f85` | `#94a3b8` | `#4f5761` | `#9a958c` |
 | Text | `text-subtle` | `#94a3b8` | `#64748b` | `#7d858f` | `#66625c` |
 | Primary color | `primary` | `#2563eb` | `#60a5fa` | `#4a6278` | `#bda67e` |
-| Primary color | `primary-hover` | `#1d4ed8` | `#3b82f6` | `#3f5569` | `#c9b48f` |
-| Primary color | `primary-press` | `#1e40af` | `#2563eb` | `#34475a` | `#a8916a` |
-| Primary color | `primary-fg` | `#ffffff` | `#ffffff` | `#ffffff` | `#17140f` |
+| Primary color | `primary-hover` | `#1d4ed8` | `#7cb5fb` | `#3f5569` | `#c9b48f` |
+| Primary color | `primary-press` | `#1e40af` | `#3b82f6` | `#34475a` | `#a8916a` |
+| Primary color | `primary-fg` | `#ffffff` | `#0b1020` | `#ffffff` | `#17140f` |
 | Primary color | `focus` | `#2563eb66` | `#60a5fa80` | `#4a627866` | `#bda67e80` |
 | Shadow (`dx dy blur color`) | `shadow.sm` | `0 1 3 #0000001a` | `0 2 6 #00000033` | `0 1 2 #00000014` | `0 2 6 #00000040` |
 | Shadow (`dx dy blur color`) | `shadow.md` | `0 6 18 #0000001f` | `0 8 24 #00000040` | `0 3 10 #00000017` | `0 8 24 #0000004d` |
@@ -363,10 +363,10 @@ Every color and shadow token, with its value in each built-in theme (from `DvThe
 | Equipment state | `state-off-soft` | `#f1f5f9` | `#47556926` | `#e6e8eb` | `#8e8a821a` |
 | Alarm | `alarm-critical` | `#dc2626` | `#dc2626` | `#d92d20` | `#d03a40` |
 | Alarm | `alarm-critical-fg` | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` |
-| Alarm | `alarm-major` | `#f59e0b` | `#f59e0b` | `#c86e00` | `#f5a524` |
+| Alarm | `alarm-major` | `#d97706` | `#f59e0b` | `#c86e00` | `#f5a524` |
 | Alarm | `alarm-major-fg` | `#111827` | `#111827` | `#111111` | `#121314` |
 | Alarm | `alarm-minor` | `#3b82f6` | `#3b82f6` | `#52708d` | `#7f96ad` |
-| Alarm | `alarm-minor-fg` | `#ffffff` | `#ffffff` | `#ffffff` | `#121314` |
+| Alarm | `alarm-minor-fg` | `#111827` | `#111827` | `#ffffff` | `#121314` |
 | Alarm | `comm-alarm` | `#7a1fa2` | `#7a1fa2` | `#6b2c91` | `#7d4a9e` |
 | Alarm | `comm-alarm-fg` | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` |
 | Instrument | `gauge-track` | `#e2e8f0` | `#334155` | `#c9ced4` | `#2c2e32` |

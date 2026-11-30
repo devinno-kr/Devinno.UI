@@ -47,7 +47,7 @@ public static class BuiltInStyles
                         content-align: middle-center; white-space: nowrap }
         .btn-sm       { min-height: token(control.sm); padding: 0 12; font-size: 12 }
         .btn-lg       { min-height: token(control.lg); padding: 0 24; font-size: 16 }
-        .btn-primary  { background: token(primary-press); color: token(primary-fg) }
+        .btn-primary  { background: token(primary); color: token(primary-fg) }
         .btn-primary:hover { background: token(primary-hover) }
         .btn-primary:press { background: token(primary-press) }
         .btn-secondary       { background: token(surface-raised); color: token(text); border: 1 token(border-strong) }
@@ -60,9 +60,9 @@ public static class BuiltInStyles
                            box-shadow: 0 0 0 transparent }
 
         /* 래칭 버튼 (DvButton value="{Bind …}") 켜짐 */
-        .btn-on       { background: token(primary-press); color: token(primary-fg); border: 1 token(primary-press) } /* 주 버튼과 같은 진한 채움 — 흰 글자 대비 */
-        .btn-on:hover { background: token(primary-hover); color: token(primary-fg) }
-        .btn-on:press { background: token(primary-press) }
+        .btn-on       { background: token(primary); color: token(primary-fg); border: 1 token(primary) } /* 주 버튼과 같은 채움 */
+        .btn-on:hover { background: token(primary-hover); color: token(primary-fg); border: 1 token(primary-hover) }
+        .btn-on:press { background: token(primary-press); border: 1 token(primary-press) }
 
         /* 세그먼트 (DvSegment) — 항목은 라이브러리가 만든다 */
         .segment         { display: flex; flex-direction: row; gap: 2; padding: 4; border-radius: token(radius.md); /* 바깥 높이 = control.sm + 4·2 = control.md, 안쪽 반경 = radius.md − 4 = radius.sm */

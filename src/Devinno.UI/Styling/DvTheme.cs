@@ -157,7 +157,7 @@ public sealed class DvTheme
         ["surface-raised"] = "#ffffff",
         ["surface-overlay"] = "#ffffff",
         ["border-strong"] = "#94a3b8",
-        ["text-muted"] = "#64748b",
+        ["text-muted"] = "#5f6f85", // 밝은 바탕(background) 위 보조 글자 4.5:1
         ["text-subtle"] = "#94a3b8",
         ["focus"] = "#2563eb66",
         ["primary-fg"] = "#ffffff",
@@ -180,8 +180,8 @@ public sealed class DvTheme
         ["state-off"] = "#94a3b8", ["state-off-fg"] = "#475569", ["state-off-soft"] = "#f1f5f9",
 
         ["alarm-critical"] = "#dc2626", ["alarm-critical-fg"] = "#ffffff",
-        ["alarm-major"] = "#f59e0b", ["alarm-major-fg"] = "#111827",
-        ["alarm-minor"] = "#3b82f6", ["alarm-minor-fg"] = "#ffffff",
+        ["alarm-major"] = "#d97706", ["alarm-major-fg"] = "#111827",
+        ["alarm-minor"] = "#3b82f6", ["alarm-minor-fg"] = "#111827",
         ["comm-alarm"] = "#7a1fa2", ["comm-alarm-fg"] = "#ffffff",
 
         // 위젯(Painter) 색
@@ -221,8 +221,8 @@ public sealed class DvTheme
         ["--text"] = "#f8fafc",
         ["--muted"] = "#94a3b8",
         ["--primary"] = "#60a5fa",
-        ["--primary-hover"] = "#3b82f6",
-        ["--primary-press"] = "#2563eb",
+        ["--primary-hover"] = "#7cb5fb",
+        ["--primary-press"] = "#3b82f6",
         ["--border"] = "#334155",
         ["--border-warn"] = "#fbbf24",
         ["--success"] = "#86efac",
@@ -244,7 +244,7 @@ public sealed class DvTheme
         ["text-muted"] = "#94a3b8",
         ["text-subtle"] = "#64748b",
         ["focus"] = "#60a5fa80",
-        ["primary-fg"] = "#ffffff",
+        ["primary-fg"] = "#0b1020", // 밝은 강조색 채움 위 글자·표시는 어둡게(Carbon 과 같은 방식)
         ["shadow.sm"] = "0 2 6 #00000033",
         ["shadow.md"] = "0 8 24 #00000040",
         ["shadow.lg"] = "0 14 36 #00000066",
@@ -265,7 +265,7 @@ public sealed class DvTheme
 
         ["alarm-critical"] = "#dc2626", ["alarm-critical-fg"] = "#ffffff",
         ["alarm-major"] = "#f59e0b", ["alarm-major-fg"] = "#111827",
-        ["alarm-minor"] = "#3b82f6", ["alarm-minor-fg"] = "#ffffff",
+        ["alarm-minor"] = "#3b82f6", ["alarm-minor-fg"] = "#111827",
         ["comm-alarm"] = "#7a1fa2", ["comm-alarm-fg"] = "#ffffff",
 
         // 위젯(Painter) 색 — 어두운 배경에서 흰 판이 튀지 않게
